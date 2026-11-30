@@ -1,9 +1,11 @@
-import { Component, useState, useCallback, useEffect, useRef, lazy, Suspense, type MouseEvent, type ReactNode } from 'react';
+import { Component, useState, useCallback, useEffect, lazy, Suspense, type MouseEvent, type ReactNode } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChicWindow } from './ChicWindow';
+import { NewsOverlay } from './NewsOverlay';
 import { getWindowContent } from './WindowContents';
 import { companyPathForWindow } from '../data/companyPages';
-import { useHeroFadeProgress, useScrollLock } from '../hooks';
+import { featuredNews, formatNewsDate, newsItems } from '../data/news';
+import { useScrollLock } from '../hooks';
 import {
   Target,
   Users,
@@ -12,7 +14,6 @@ import {
   Mail,
   Menu,
   X,
-  ExternalLink,
   type LucideIcon
 } from 'lucide-react';
 
@@ -26,6 +27,10 @@ interface WindowState {
 }
 
 type FocusPlanetSide = 'left' | 'right' | null;
+
+// ヘッダーの NEWS は /news への通常のリンクとして出し（クローラ・新規タブ用）、
+// 修飾キーなしのクリックでは NewsOverlay を開く
+const newsPath = companyPathForWindow('news');
 
 // 3D 表示（three.js、約 490KB）は別チャンクに分け、ホームの初回読み込みから外す。
 // 読み込みはこのモジュールの評価時に始め、マウントまでの待ち時間を減らす。
@@ -65,42 +70,17 @@ export function MainInterface() {
   const [focusPlanetId, setFocusPlanetId] = useState<string | null>(null);
   const [focusPlanetSide, setFocusPlanetSide] = useState<FocusPlanetSide>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const newsHeadingRef = useRef<HTMLHeadingElement>(null);
+  const [isNewsOpen, setIsNewsOpen] = useState(false);
   const hasOpenWindow = windows.length > 0;
-  const heroFadeProgress = useHeroFadeProgress(144);
-  const heroOpacity = hasOpenWindow ? 0 : 1 - heroFadeProgress;
-  const overlayOpacity = heroFadeProgress * 0.8;
+  // ウィンドウか NEWS を開いている間は、メッセージとお知らせバーを隠す
+  const isContentOpen = hasOpenWindow || isNewsOpen;
 
-  useScrollLock(hasOpenWindow);
+  useScrollLock(isContentOpen);
 
   // prerender とハイドレーション直後は 3D を描かず、マウント後に差し込む。
   // サーバーの HTML とクライアントの初回描画を一致させるため（どちらも黒背景のみ）。
   const [canRenderSpace, setCanRenderSpace] = useState(false);
   useEffect(() => setCanRenderSpace(true), []);
-
-  const scrollToNews = () => {
-    setWindows([]);
-    setFocusPlanetId(null);
-    setFocusPlanetSide(null);
-    setIsMobileMenuOpen(false);
-
-    requestAnimationFrame(() => {
-      const heading = newsHeadingRef.current;
-
-      if (window.innerWidth < 768 && heading) {
-        const headingRect = heading.getBoundingClientRect();
-        const headerOffset = 40;
-        const targetTop = window.scrollY
-          + headingRect.top
-          - ((window.innerHeight - headerOffset - headingRect.height) / 2);
-
-        window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
-        return;
-      }
-
-      window.scrollTo({ top: window.innerHeight, behavior: 'smooth' });
-    });
-  };
 
   const menuItems = [
     { id: 'about', label: 'ABOUT', icon: Target },
@@ -121,6 +101,8 @@ export function MainInterface() {
   const openWindow = useCallback((itemId: string, clickPos?: { x: number; y: number }) => {
     const item = menuItems.find(m => m.id === itemId);
     if (!item) return;
+
+    setIsNewsOpen(false);
 
     const newWindow: WindowState = {
       id: `${itemId}-${Date.now()}`,
@@ -167,6 +149,17 @@ export function MainInterface() {
     openWindow(itemId);
   }, [defaultPlanetSides, openWindow]);
 
+  // NEWS に対応する惑星はないので、ウィンドウと惑星のフォーカスを外して NEWS だけ開く
+  const openNews = useCallback(() => {
+    setWindows([]);
+    setFocusPlanetId(null);
+    setFocusPlanetSide(null);
+    setIsMobileMenuOpen(false);
+    setIsNewsOpen(true);
+  }, []);
+
+  const closeNews = useCallback(() => setIsNewsOpen(false), []);
+
   return (
     <motion.div
       className="relative min-h-[100svh]"
@@ -190,6 +183,15 @@ export function MainInterface() {
 
       {/* ヘッダーナビゲーション */}
       <header className="fixed top-0 left-0 right-0 z-[1000]">
+        {/* スマホでメニューを開いたとき、会社名の行にもメニューと同じ背景を敷き、後ろの文字と重ならないようにする。
+            header 自体に backdrop-filter をかけると、中のメニュー外クリック用の fixed 要素が
+            header の範囲に閉じ込められるため、背景は別の要素にする */}
+        <div
+          aria-hidden
+          className={`absolute inset-0 -z-10 bg-black/90 backdrop-blur-xl transition-opacity duration-300 ${
+            isMobileMenuOpen ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
         <nav className="flex items-center justify-between px-10 py-6">
           <div className="text-white font-light tracking-[0.2em] text-base select-none">
             Another Star
@@ -225,13 +227,18 @@ export function MainInterface() {
                 {item.label}
               </a>
             ))}
-            <button
-              onClick={scrollToNews}
+            <a
+              href={newsPath}
+              onClick={(e) => {
+                if (isModifiedClick(e)) return;
+                e.preventDefault();
+                openNews();
+              }}
               className="text-xs tracking-[0.15em] uppercase transition-colors duration-200 text-blue-400 hover:text-blue-200 relative"
             >
               NEWS
               <span className="absolute -top-1 -right-2 w-1.5 h-1.5 bg-blue-400 rounded-full animate-pulse" />
-            </button>
+            </a>
           </div>
           <button
             className="md:hidden text-white p-2"
@@ -288,12 +295,17 @@ export function MainInterface() {
                   {item.label}
                 </a>
               ))}
-              <button
-                onClick={scrollToNews}
+              <a
+                href={newsPath}
+                onClick={(e) => {
+                  if (isModifiedClick(e)) return;
+                  e.preventDefault();
+                  openNews();
+                }}
                 className="text-xs tracking-[0.15em] uppercase transition-colors duration-200 text-blue-400 hover:text-blue-200 relative"
               >
                 NEWS
-                </button>
+              </a>
             </motion.div>
             </>
           )}
@@ -303,7 +315,7 @@ export function MainInterface() {
       {/* ヒーローテキスト */}
       <div
         className="fixed bottom-[28svh] left-0 right-0 z-30 text-center pointer-events-none select-none"
-        style={{ opacity: heroOpacity }}
+        style={{ opacity: isContentOpen ? 0 : 1 }}
       >
         <h1 className="text-4xl md:text-5xl text-white font-light leading-tight tracking-wide">
           AIエージェントが信頼でつながる<br />世界をつくる。
@@ -313,11 +325,41 @@ export function MainInterface() {
         </p>
       </div>
 
+      {/* お知らせバー。押すと NEWS を開く。ウィンドウや NEWS を開いている間は、メッセージと一緒に隠す */}
       <div
-        aria-hidden
-        className="fixed inset-0 z-10 pointer-events-none bg-[radial-gradient(circle_at_center,rgba(8,14,24,0.04)_0%,rgba(3,7,16,0.14)_32%,rgba(2,4,12,0.42)_62%,rgba(1,2,8,0.82)_100%)]"
-        style={{ opacity: overlayOpacity }}
-      />
+        className={`fixed bottom-[6svh] left-0 right-0 z-30 px-4 transition-opacity duration-300 ${
+          isContentOpen ? 'pointer-events-none opacity-0' : 'opacity-100'
+        }`}
+        aria-hidden={isContentOpen || undefined}
+      >
+        <button
+          type="button"
+          onClick={openNews}
+          tabIndex={isContentOpen ? -1 : undefined}
+          className="group mx-auto flex w-full max-w-2xl items-center gap-4 rounded-2xl border border-white/15 bg-black/45 px-4 py-3 text-left backdrop-blur-md transition-colors hover:border-blue-400/40 hover:bg-black/60"
+        >
+          {/* スマホでは幅が足りないので、ラベルを上の行に出し、タイトルは短い版にする */}
+          <span className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+            <span className="relative shrink-0 self-start text-[10px] tracking-[0.2em] text-blue-400 sm:self-auto">
+              NEWS
+              <span className="absolute -top-1 -right-2 w-1.5 h-1.5 bg-blue-400 rounded-full animate-pulse" />
+            </span>
+            <span className="min-w-0 flex-1 space-y-1">
+              {[featuredNews, ...newsItems.slice(0, 1)].map((item) => (
+                <span key={item.url} className="flex items-baseline gap-3 text-xs">
+                  <time dateTime={item.date} className="shrink-0 tracking-widest font-light text-gray-500">
+                    {formatNewsDate(item.date)}
+                  </time>
+                  <span className="truncate font-light text-gray-200 transition-colors group-hover:text-blue-200">
+                    <span className="sm:hidden">{item.shortTitle ?? item.title}</span>
+                    <span className="hidden sm:inline">{item.title}</span>
+                  </span>
+                </span>
+              ))}
+            </span>
+          </span>
+        </button>
+      </div>
 
       {/* ウィンドウ */}
       <AnimatePresence>
@@ -338,70 +380,7 @@ export function MainInterface() {
         ))}
       </AnimatePresence>
 
-      {/* スクロール可能なオーバーレイ */}
-      <div
-        className="relative z-20 pointer-events-none"
-      >
-        <div className="relative">
-          <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(180deg,rgba(0,0,0,0)_0vh,rgba(2,6,16,0.08)_38vh,rgba(2,6,16,0.28)_72vh,rgba(0,0,0,0.82)_120vh,rgba(0,0,0,0.96)_100%)]" />
-
-          {/* 最初の画面分のスペーサー */}
-          <div className="h-[100svh] pointer-events-none" />
-
-          {/* ニュースセクション */}
-          <section id="news" className={`relative px-6 pt-6 pb-8 sm:py-32 transition-opacity duration-300 ${hasOpenWindow ? 'pointer-events-none opacity-0' : 'pointer-events-auto opacity-100'}`}>
-            <div className="max-w-5xl mx-auto w-full">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="relative p-8 md:p-16 rounded-3xl border border-blue-500/20 bg-[linear-gradient(180deg,rgba(5,10,20,0.72),rgba(2,5,12,0.84))] backdrop-blur-xl overflow-hidden"
-            >
-              <div className="absolute -top-24 -right-24 w-64 h-64 bg-blue-500/10 blur-[100px] rounded-full" />
-              <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-emerald-500/10 blur-[100px] rounded-full" />
-
-              <div className="relative z-10">
-                <div className="text-left">
-                  <div className="inline-block px-4 py-1 rounded-full border border-blue-500/30 bg-blue-500/10 text-[10px] tracking-[0.2em] text-blue-400 mb-6 uppercase">
-                    Special Award
-                  </div>
-                  <h2 ref={newsHeadingRef} className="text-2xl md:text-4xl font-light tracking-wider mb-6 leading-tight text-white">
-                    GENIAC-PRIZE <br className="md:hidden" />
-                    みらいビジョン賞（特別賞）受賞
-                  </h2>
-                  <p className="text-sm md:text-base text-gray-400 font-light leading-relaxed mb-8">
-                    Another Star合同会社は、経済産業省およびNEDOが主催する「GENIAC（Generative AI Accelerator Challenge）」において、
-                    設立わずか8ヶ月で「みらいビジョン賞（特別賞）」を受賞いたしました。
-                    急成長するAIエージェントセキュリティ市場において、国産OSSによる安全性確保技術の開発が高く評価されました。
-                  </p>
-                  <div className="flex flex-wrap justify-start gap-4">
-                    <a
-                      href="https://prtimes.jp/main/html/rd/p/000000002.000180278.html"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black text-xs tracking-widest font-medium hover:bg-blue-400 transition-colors"
-                    >
-                      PRESS RELEASE <ExternalLink size={14} />
-                    </a>
-                    <div className="flex items-center gap-2 px-6 py-3 rounded-full border border-white/20 text-xs tracking-widest font-light text-gray-300">
-                      2026.03.24
-                    </div>
-                  </div>
-                  <div className="mt-8 border-t border-white/10 pt-6">
-                    <a
-                      href="/blog/"
-                      className="inline-flex items-center gap-2 text-xs tracking-[0.14em] text-blue-300 transition-colors hover:text-white"
-                    >
-                      A2A INSIGHTS を読む <ExternalLink size={14} />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-            </div>
-          </section>
-        </div>
-      </div>
+      <NewsOverlay open={isNewsOpen} onClose={closeNews} />
     </motion.div>
   );
 }

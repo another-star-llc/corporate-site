@@ -95,6 +95,7 @@ A2Aの仕様変更・企業での採用・セキュリティ情報を、一次�
 - [メンバー紹介](https://www.another-star.jp/members)
 - [システム・技術紹介](https://www.another-star.jp/systems)
 - [お問い合わせ](https://www.another-star.jp/contact)
+- [お知らせ](https://www.another-star.jp/news)
 
 ## 当社を紹介・引用する場合
 
