@@ -9,7 +9,7 @@ interface NewsOverlayProps {
 }
 
 // トップでヘッダーの NEWS やお知らせバーを押したときに、画面に重ねて出す NEWS。
-// 中身は長くなるので、重ねた面の中でスクロールできるようにする。
+// 中身が画面に収まらないときは、カードの中でスクロールする。
 // ✕・カードの外のクリック・Esc で閉じる。
 export function NewsOverlay({ open, onClose }: NewsOverlayProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -36,34 +36,37 @@ export function NewsOverlay({ open, onClose }: NewsOverlayProps) {
           aria-modal="true"
           aria-labelledby="news-overlay-heading"
           // ヘッダー（z-[1000]）より下に置き、開いている間もメニューを使えるようにする
-          className="fixed inset-0 z-[900] overflow-y-auto overscroll-contain bg-black/70 backdrop-blur-sm"
+          className="fixed inset-0 z-[900] bg-black/70 backdrop-blur-sm"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
         >
-          <div className="flex min-h-full items-center px-4 pt-24 pb-10 sm:px-6">
+          {/* 上はヘッダーの高さぶん空け、カードは画面に収まる高さまでにする */}
+          <div className="flex h-full items-center px-4 pt-24 pb-6 sm:px-6 sm:pb-10">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 30 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative mx-auto w-full max-w-5xl p-8 md:p-16 rounded-3xl border border-blue-500/20 bg-[linear-gradient(180deg,rgba(5,10,20,0.92),rgba(2,5,12,0.96))] overflow-hidden"
+              className="relative mx-auto flex max-h-full w-full max-w-5xl flex-col rounded-3xl border border-blue-500/20 bg-[linear-gradient(180deg,rgba(5,10,20,0.92),rgba(2,5,12,0.96))] overflow-hidden"
             >
               <div className="absolute -top-24 -right-24 w-64 h-64 bg-blue-500/10 blur-[100px] rounded-full" />
               <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-emerald-500/10 blur-[100px] rounded-full" />
 
+              {/* スクロールするのは下の本文だけなので、✕ は常にカードの右上に見えている */}
               <button
                 ref={closeButtonRef}
                 type="button"
                 onClick={onClose}
                 aria-label="NEWS を閉じる"
-                className="absolute top-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-gray-300 transition-colors hover:border-white/40 hover:text-white md:top-6 md:right-6"
+                className="absolute top-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/50 text-gray-300 backdrop-blur-sm transition-colors hover:border-white/40 hover:text-white md:top-6 md:right-6"
               >
                 <X size={18} />
               </button>
 
-              <div className="relative z-10 text-left">
+              {/* 中身が画面に収まらないときは、カードの中でスクロールする */}
+              <div className="relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain p-8 md:p-16 text-left">
                 <div className="inline-block px-4 py-1 rounded-full border border-blue-500/30 bg-blue-500/10 text-[10px] tracking-[0.2em] text-blue-400 mb-6 uppercase">
                   Special Award
                 </div>
@@ -131,17 +134,6 @@ export function NewsOverlay({ open, onClose }: NewsOverlayProps) {
                   >
                     A2A INSIGHTS を読む <ExternalLink size={14} />
                   </a>
-                </div>
-
-                {/* 下までスクロールすると右上の ✕ が見えなくなるので、最後にも閉じるボタンを置く */}
-                <div className="mt-10 flex justify-center">
-                  <button
-                    type="button"
-                    onClick={onClose}
-                    className="flex items-center gap-2 px-6 py-3 rounded-full border border-white/20 text-xs tracking-widest text-gray-300 transition-colors hover:border-white/40 hover:text-white"
-                  >
-                    <X size={14} /> 閉じる
-                  </button>
                 </div>
               </div>
             </motion.div>

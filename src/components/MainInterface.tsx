@@ -183,14 +183,13 @@ export function MainInterface() {
 
       {/* ヘッダーナビゲーション */}
       <header className="fixed top-0 left-0 right-0 z-[1000]">
-        {/* スマホでメニューを開いたときと NEWS を開いているときは、会社名の行にも背景を敷き、
-            後ろの文字（メニュー・NEWS の本文）と重ならないようにする。
+        {/* スマホでメニューを開いたとき、会社名の行にもメニューと同じ背景を敷き、後ろの文字と重ならないようにする。
             header 自体に backdrop-filter をかけると、中のメニュー外クリック用の fixed 要素が
             header の範囲に閉じ込められるため、背景は別の要素にする */}
         <div
           aria-hidden
           className={`absolute inset-0 -z-10 bg-black/90 backdrop-blur-xl transition-opacity duration-300 ${
-            isMobileMenuOpen || isNewsOpen ? 'opacity-100' : 'opacity-0'
+            isMobileMenuOpen ? 'opacity-100' : 'opacity-0'
           }`}
         />
         <nav className="flex items-center justify-between px-10 py-6">
