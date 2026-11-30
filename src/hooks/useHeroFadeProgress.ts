@@ -9,7 +9,10 @@ function getFadeProgress(distance: number) {
 }
 
 export function useHeroFadeProgress(distance = 180) {
-  const [progress, setProgress] = useState(() => getFadeProgress(distance));
+  // prerender の HTML はスクロール 0 の状態なので、ハイドレーションでは 0 から始めて
+  // マウント後に実際の位置へ合わせる。初回から scrollY を読むと、ページの途中で
+  // リロードしたときに HTML と食い違い、消えているはずのお知らせバーが表示・クリック可能のまま残る。
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     const handleScroll = () => {

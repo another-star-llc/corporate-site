@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { ChicWindow } from './ChicWindow';
 import { getWindowContent } from './WindowContents';
 import { companyPathForWindow } from '../data/companyPages';
-import { formatNewsDate, newsItems } from '../data/news';
+import { featuredNews, formatNewsDate, newsItems } from '../data/news';
 import { useHeroFadeProgress, useScrollLock } from '../hooks';
 import {
   Target,
@@ -14,6 +14,7 @@ import {
   Menu,
   X,
   ExternalLink,
+  ChevronDown,
   type LucideIcon
 } from 'lucide-react';
 
@@ -314,6 +315,43 @@ export function MainInterface() {
         </p>
       </div>
 
+      {/* 最初の画面のお知らせバー。メッセージと一緒にスクロールで消える。
+          消えたあとも固定で残るので、下の NEWS 欄のクリックを奪わないよう、薄くなったら押せなくする */}
+      <div
+        className="fixed bottom-[6svh] left-0 right-0 z-30 px-4"
+        style={{ opacity: heroOpacity, pointerEvents: heroOpacity > 0.5 ? 'auto' : 'none' }}
+        aria-hidden={heroOpacity === 0 || undefined}
+      >
+        <button
+          type="button"
+          onClick={scrollToNews}
+          tabIndex={heroOpacity > 0.5 ? undefined : -1}
+          className="group mx-auto flex w-full max-w-2xl items-center gap-4 rounded-2xl border border-white/15 bg-black/45 px-4 py-3 text-left backdrop-blur-md transition-colors hover:border-blue-400/40 hover:bg-black/60"
+        >
+          {/* スマホでは幅が足りないので、ラベルを上の行に出し、タイトルは短い版にする */}
+          <span className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+            <span className="relative shrink-0 self-start text-[10px] tracking-[0.2em] text-blue-400 sm:self-auto">
+              NEWS
+              <span className="absolute -top-1 -right-2 w-1.5 h-1.5 bg-blue-400 rounded-full animate-pulse" />
+            </span>
+            <span className="min-w-0 flex-1 space-y-1">
+              {[featuredNews, ...newsItems.slice(0, 1)].map((item) => (
+                <span key={item.url} className="flex items-baseline gap-3 text-xs">
+                  <time dateTime={item.date} className="shrink-0 tracking-widest font-light text-gray-500">
+                    {formatNewsDate(item.date)}
+                  </time>
+                  <span className="truncate font-light text-gray-200 transition-colors group-hover:text-blue-200">
+                    <span className="sm:hidden">{item.shortTitle ?? item.title}</span>
+                    <span className="hidden sm:inline">{item.title}</span>
+                  </span>
+                </span>
+              ))}
+            </span>
+          </span>
+          <ChevronDown size={16} className="shrink-0 text-gray-500 transition-colors group-hover:text-blue-300" />
+        </button>
+      </div>
+
       <div
         aria-hidden
         className="fixed inset-0 z-10 pointer-events-none bg-[radial-gradient(circle_at_center,rgba(8,14,24,0.04)_0%,rgba(3,7,16,0.14)_32%,rgba(2,4,12,0.42)_62%,rgba(1,2,8,0.82)_100%)]"
@@ -377,16 +415,19 @@ export function MainInterface() {
                   </p>
                   <div className="flex flex-wrap justify-start gap-4">
                     <a
-                      href="https://prtimes.jp/main/html/rd/p/000000002.000180278.html"
+                      href={featuredNews.url}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black text-xs tracking-widest font-medium hover:bg-blue-400 transition-colors"
                     >
                       PRESS RELEASE <ExternalLink size={14} />
                     </a>
-                    <div className="flex items-center gap-2 px-6 py-3 rounded-full border border-white/20 text-xs tracking-widest font-light text-gray-300">
-                      2026.03.24
-                    </div>
+                    <time
+                      dateTime={featuredNews.date}
+                      className="flex items-center gap-2 px-6 py-3 rounded-full border border-white/20 text-xs tracking-widest font-light text-gray-300"
+                    >
+                      {formatNewsDate(featuredNews.date)}
+                    </time>
                   </div>
                   {newsItems.length > 0 && (
                     <div className="mt-10 border-t border-white/10 pt-6">
