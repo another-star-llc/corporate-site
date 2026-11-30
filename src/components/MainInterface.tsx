@@ -1,6 +1,7 @@
 import { Component, useState, useCallback, useEffect, lazy, Suspense, type MouseEvent, type ReactNode } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChicWindow } from './ChicWindow';
+import { NewsOverlay } from './NewsOverlay';
 import { getWindowContent } from './WindowContents';
 import { companyPathForWindow } from '../data/companyPages';
 import { featuredNews, formatNewsDate, newsItems } from '../data/news';
@@ -13,7 +14,6 @@ import {
   Mail,
   Menu,
   X,
-  Newspaper,
   type LucideIcon
 } from 'lucide-react';
 
@@ -28,9 +28,9 @@ interface WindowState {
 
 type FocusPlanetSide = 'left' | 'right' | null;
 
-// NEWS は惑星を持たないので、惑星と対応する menuItems とは分けて持つ
-const newsWindowItem = { id: 'news', label: 'NEWS', icon: Newspaper };
-const newsPath = companyPathForWindow(newsWindowItem.id);
+// ヘッダーの NEWS は /news への通常のリンクとして出し（クローラ・新規タブ用）、
+// 修飾キーなしのクリックでは NewsOverlay を開く
+const newsPath = companyPathForWindow('news');
 
 // 3D 表示（three.js、約 490KB）は別チャンクに分け、ホームの初回読み込みから外す。
 // 読み込みはこのモジュールの評価時に始め、マウントまでの待ち時間を減らす。
@@ -70,9 +70,12 @@ export function MainInterface() {
   const [focusPlanetId, setFocusPlanetId] = useState<string | null>(null);
   const [focusPlanetSide, setFocusPlanetSide] = useState<FocusPlanetSide>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isNewsOpen, setIsNewsOpen] = useState(false);
   const hasOpenWindow = windows.length > 0;
+  // ウィンドウか NEWS を開いている間は、メッセージとお知らせバーを隠す
+  const isContentOpen = hasOpenWindow || isNewsOpen;
 
-  useScrollLock(hasOpenWindow);
+  useScrollLock(isContentOpen);
 
   // prerender とハイドレーション直後は 3D を描かず、マウント後に差し込む。
   // サーバーの HTML とクライアントの初回描画を一致させるため（どちらも黒背景のみ）。
@@ -96,8 +99,10 @@ export function MainInterface() {
   };
 
   const openWindow = useCallback((itemId: string, clickPos?: { x: number; y: number }) => {
-    const item = itemId === newsWindowItem.id ? newsWindowItem : menuItems.find(m => m.id === itemId);
+    const item = menuItems.find(m => m.id === itemId);
     if (!item) return;
+
+    setIsNewsOpen(false);
 
     const newWindow: WindowState = {
       id: `${itemId}-${Date.now()}`,
@@ -144,12 +149,16 @@ export function MainInterface() {
     openWindow(itemId);
   }, [defaultPlanetSides, openWindow]);
 
-  // NEWS に対応する惑星はないので、惑星のフォーカスは外してウィンドウだけ開く
+  // NEWS に対応する惑星はないので、ウィンドウと惑星のフォーカスを外して NEWS だけ開く
   const openNews = useCallback(() => {
+    setWindows([]);
     setFocusPlanetId(null);
+    setFocusPlanetSide(null);
     setIsMobileMenuOpen(false);
-    openWindow(newsWindowItem.id);
-  }, [openWindow]);
+    setIsNewsOpen(true);
+  }, []);
+
+  const closeNews = useCallback(() => setIsNewsOpen(false), []);
 
   return (
     <motion.div
@@ -174,13 +183,14 @@ export function MainInterface() {
 
       {/* ヘッダーナビゲーション */}
       <header className="fixed top-0 left-0 right-0 z-[1000]">
-        {/* スマホでメニューを開いたとき、会社名の行にもメニューと同じ背景を敷き、後ろの文字と重ならないようにする。
+        {/* スマホでメニューを開いたときと NEWS を開いているときは、会社名の行にも背景を敷き、
+            後ろの文字（メニュー・NEWS の本文）と重ならないようにする。
             header 自体に backdrop-filter をかけると、中のメニュー外クリック用の fixed 要素が
             header の範囲に閉じ込められるため、背景は別の要素にする */}
         <div
           aria-hidden
           className={`absolute inset-0 -z-10 bg-black/90 backdrop-blur-xl transition-opacity duration-300 ${
-            isMobileMenuOpen ? 'opacity-100' : 'opacity-0'
+            isMobileMenuOpen || isNewsOpen ? 'opacity-100' : 'opacity-0'
           }`}
         />
         <nav className="flex items-center justify-between px-10 py-6">
@@ -306,7 +316,7 @@ export function MainInterface() {
       {/* ヒーローテキスト */}
       <div
         className="fixed bottom-[28svh] left-0 right-0 z-30 text-center pointer-events-none select-none"
-        style={{ opacity: hasOpenWindow ? 0 : 1 }}
+        style={{ opacity: isContentOpen ? 0 : 1 }}
       >
         <h1 className="text-4xl md:text-5xl text-white font-light leading-tight tracking-wide">
           AIエージェントが信頼でつながる<br />世界をつくる。
@@ -316,17 +326,17 @@ export function MainInterface() {
         </p>
       </div>
 
-      {/* お知らせバー。押すと NEWS のウィンドウを開く。ウィンドウを開いている間は、メッセージと一緒に隠す */}
+      {/* お知らせバー。押すと NEWS を開く。ウィンドウや NEWS を開いている間は、メッセージと一緒に隠す */}
       <div
         className={`fixed bottom-[6svh] left-0 right-0 z-30 px-4 transition-opacity duration-300 ${
-          hasOpenWindow ? 'pointer-events-none opacity-0' : 'opacity-100'
+          isContentOpen ? 'pointer-events-none opacity-0' : 'opacity-100'
         }`}
-        aria-hidden={hasOpenWindow || undefined}
+        aria-hidden={isContentOpen || undefined}
       >
         <button
           type="button"
           onClick={openNews}
-          tabIndex={hasOpenWindow ? -1 : undefined}
+          tabIndex={isContentOpen ? -1 : undefined}
           className="group mx-auto flex w-full max-w-2xl items-center gap-4 rounded-2xl border border-white/15 bg-black/45 px-4 py-3 text-left backdrop-blur-md transition-colors hover:border-blue-400/40 hover:bg-black/60"
         >
           {/* スマホでは幅が足りないので、ラベルを上の行に出し、タイトルは短い版にする */}
@@ -370,6 +380,8 @@ export function MainInterface() {
           </ChicWindow>
         ))}
       </AnimatePresence>
+
+      <NewsOverlay open={isNewsOpen} onClose={closeNews} />
     </motion.div>
   );
 }

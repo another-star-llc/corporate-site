@@ -332,9 +332,7 @@ export function NewsContent() {
           GENIAC-PRIZE みらいビジョン賞（特別賞）受賞
         </ContentSubHeading>
         <p className={`${bodyTextClass} mb-5`}>
-          Another Star合同会社は、経済産業省およびNEDOが主催する「GENIAC（Generative AI Accelerator Challenge）」において、
-          設立わずか8ヶ月で「みらいビジョン賞（特別賞）」を受賞いたしました。
-          急成長するAIエージェントセキュリティ市場において、国産OSSによる安全性確保技術の開発が高く評価されました。
+          {featuredNews.body}
         </p>
         <a
           href={featuredNews.url}

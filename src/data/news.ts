@@ -1,7 +1,7 @@
 // トップページのお知らせ。
-// - featuredNews: GENIAC-PRIZE 受賞。いちばん伝えたい実績なので、NEWS 欄では本文つきの
-//   大きなカードで出し（本文は MainInterface.tsx）、最初の画面のお知らせバーでも先頭に出す。
-// - newsItems: それ以外のお知らせ。新しいものを配列の先頭に足す。NEWS 欄ではカードの下に
+// - featuredNews: GENIAC-PRIZE 受賞。いちばん伝えたい実績なので、NEWS（NewsOverlay と /news）では
+//   本文つきの大きなカードで一番上に出し、最初の画面のお知らせバーでも先頭に出す。
+// - newsItems: それ以外のお知らせ。新しいものを配列の先頭に足す。NEWS ではカードの下に
 //   全件並べ、お知らせバーには先頭の1件だけ出す。
 
 export interface NewsItem {
@@ -10,6 +10,8 @@ export interface NewsItem {
   title: string;
   /** スマホのお知らせバーに出す短いタイトル。全角15文字ほどに収める。なければ title を省略して出す */
   shortTitle?: string;
+  /** 本文。GENIAC-PRIZE 受賞のように、カードで詳しく出すお知らせだけに書く */
+  body?: string;
   url: string;
 }
 
@@ -22,6 +24,10 @@ export const featuredNews: NewsItem = {
   date: '2026-03-24',
   title: 'GENIAC-PRIZE みらいビジョン賞（特別賞）を受賞しました',
   shortTitle: 'GENIAC-PRIZE 特別賞を受賞',
+  body:
+    'Another Star合同会社は、経済産業省およびNEDOが主催する「GENIAC（Generative AI Accelerator Challenge）」において、' +
+    '設立わずか8ヶ月で「みらいビジョン賞（特別賞）」を受賞いたしました。' +
+    '急成長するAIエージェントセキュリティ市場において、国産OSSによる安全性確保技術の開発が高く評価されました。',
   url: 'https://prtimes.jp/main/html/rd/p/000000002.000180278.html',
 };
 
