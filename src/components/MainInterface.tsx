@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { ChicWindow } from './ChicWindow';
 import { getWindowContent } from './WindowContents';
 import { companyPathForWindow } from '../data/companyPages';
+import { formatNewsDate, newsItems } from '../data/news';
 import { useHeroFadeProgress, useScrollLock } from '../hooks';
 import {
   Target,
@@ -387,6 +388,35 @@ export function MainInterface() {
                       2026.03.24
                     </div>
                   </div>
+                  {newsItems.length > 0 && (
+                    <div className="mt-10 border-t border-white/10 pt-6">
+                      {/* GENIAC の h2 の小見出しではないので、見出しタグにしない */}
+                      <p className="text-[10px] tracking-[0.2em] text-blue-400 uppercase mb-2">News</p>
+                      <ul className="divide-y divide-white/10">
+                        {newsItems.map((item) => (
+                          <li key={item.url}>
+                            <a
+                              href={item.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="group flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-6"
+                            >
+                              <time
+                                dateTime={item.date}
+                                className="shrink-0 text-xs tracking-widest font-light text-gray-500"
+                              >
+                                {formatNewsDate(item.date)}
+                              </time>
+                              <span className="text-sm md:text-base font-light leading-relaxed text-gray-200 transition-colors group-hover:text-blue-300">
+                                {item.title}
+                                <ExternalLink size={13} className="inline-block ml-2 -mt-0.5 text-gray-500 group-hover:text-blue-300" />
+                              </span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                   <div className="mt-8 border-t border-white/10 pt-6">
                     <a
                       href="/blog/"
