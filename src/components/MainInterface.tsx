@@ -14,7 +14,6 @@ import {
   Menu,
   X,
   ExternalLink,
-  ChevronDown,
   type LucideIcon
 } from 'lucide-react';
 
@@ -192,6 +191,20 @@ export function MainInterface() {
 
       {/* ヘッダーナビゲーション */}
       <header className="fixed top-0 left-0 right-0 z-[1000]">
+        {/* スクロールしたら、下の NEWS 欄の文字が会社名やメニューに透けて重ならないよう背景を敷く。
+            最初の画面（地球とメッセージ）では透明のままにする。
+            header 自体に backdrop-filter をかけると、中のメニュー外クリック用の fixed 要素が
+            header の範囲に閉じ込められるため、背景は別の要素にする */}
+        <div
+          aria-hidden
+          className={`absolute inset-0 -z-10 border-b backdrop-blur-xl transition-[background-color,border-color,opacity] duration-300 ${
+            isMobileMenuOpen
+              ? 'bg-black/90 border-transparent opacity-100'
+              : heroFadeProgress > 0.05
+                ? 'bg-black/70 border-white/10 opacity-100'
+                : 'bg-transparent border-transparent opacity-0'
+          }`}
+        />
         <nav className="flex items-center justify-between px-10 py-6">
           <div className="text-white font-light tracking-[0.2em] text-base select-none">
             Another Star
@@ -348,7 +361,6 @@ export function MainInterface() {
               ))}
             </span>
           </span>
-          <ChevronDown size={16} className="shrink-0 text-gray-500 transition-colors group-hover:text-blue-300" />
         </button>
       </div>
 
