@@ -19,7 +19,7 @@
       "permanent": true
     },
     {
-      "source": "/:page(about|mission|members|systems|contact)/",
+      "source": "/:page(about|mission|members|systems|contact|news)/",
       "destination": "/:page",
       "permanent": true
     },
@@ -29,7 +29,7 @@
       "permanent": true
     },
     {
-      "source": "/:page(product|about|mission|members|systems|contact)/index.html",
+      "source": "/:page(product|about|mission|members|systems|contact|news)/index.html",
       "destination": "/:page",
       "permanent": true
     },
@@ -56,7 +56,7 @@
   ],
   "rewrites": [
     { "source": "/product", "destination": "/product/index.html" },
-    { "source": "/:page(about|mission|members|systems|contact)", "destination": "/:page/index.html" }
+    { "source": "/:page(about|mission|members|systems|contact|news)", "destination": "/:page/index.html" }
   ],
   "headers": [
     {

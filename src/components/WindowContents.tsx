@@ -1,4 +1,6 @@
 import { createContext, useContext, type ReactNode } from 'react';
+import { ExternalLink } from 'lucide-react';
+import { featuredNews, formatNewsDate, newsItems } from '../data/news';
 
 import naoyaYasudaImg from '../assets/naoya_yasuda.png';
 import saitoImg from '../assets/saito_shinnnosuke.jpeg';
@@ -307,6 +309,75 @@ export function ContactContent() {
   );
 }
 
+// 本文の見出し（ContentHeading）の1段下の見出し。モーダルでは h3、単独ページでは h2。
+function ContentSubHeading({ className, children }: { className: string; children: ReactNode }) {
+  const SubHeading = useContext(ContentHeadingLevelContext) === 'h1' ? 'h2' : 'h3';
+  return <SubHeading className={className}>{children}</SubHeading>;
+}
+
+export function NewsContent() {
+  return (
+    <ContentShell>
+      <ContentHeading>お知らせ</ContentHeading>
+
+      {/* GENIAC-PRIZE 受賞はいちばん伝えたい実績なので、本文つきで一番上に出す */}
+      <div className={`${cardClass} p-5 mb-8`}>
+        <div className="flex flex-wrap items-center gap-3 mb-3">
+          <span className={labelClass}>Special Award</span>
+          <time dateTime={featuredNews.date} className="text-xs tracking-widest text-slate-400">
+            {formatNewsDate(featuredNews.date)}
+          </time>
+        </div>
+        <ContentSubHeading className="text-xl text-white font-light tracking-[0.03em] leading-snug mb-4">
+          GENIAC-PRIZE みらいビジョン賞（特別賞）受賞
+        </ContentSubHeading>
+        <p className={`${bodyTextClass} mb-5`}>
+          Another Star合同会社は、経済産業省およびNEDOが主催する「GENIAC（Generative AI Accelerator Challenge）」において、
+          設立わずか8ヶ月で「みらいビジョン賞（特別賞）」を受賞いたしました。
+          急成長するAIエージェントセキュリティ市場において、国産OSSによる安全性確保技術の開発が高く評価されました。
+        </p>
+        <a
+          href={featuredNews.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black text-xs tracking-widest font-medium hover:bg-blue-300 transition-colors"
+        >
+          PRESS RELEASE <ExternalLink size={14} />
+        </a>
+      </div>
+
+      <div className={`${labelClass} mb-1`}>News</div>
+      <ul className="divide-y divide-white/10 mb-6">
+        {newsItems.map((item) => (
+          <li key={item.url}>
+            <a
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col gap-1 py-4"
+            >
+              <time dateTime={item.date} className="text-xs tracking-widest text-slate-400">
+                {formatNewsDate(item.date)}
+              </time>
+              <span className={`${bodyTextClass} transition-colors group-hover:text-blue-200`}>
+                {item.title}
+                <ExternalLink size={13} className="inline-block ml-2 -mt-0.5 text-slate-400 group-hover:text-blue-200" />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <a
+        href="/blog/"
+        className="inline-flex items-center gap-2 text-xs tracking-[0.14em] text-blue-300 transition-colors hover:text-white"
+      >
+        A2A INSIGHTS を読む →
+      </a>
+    </ContentShell>
+  );
+}
+
 // ─── エントリポイント ────────────────────────────────────────────
 
 export function getWindowContent(id: string): ReactNode {
@@ -316,6 +387,7 @@ export function getWindowContent(id: string): ReactNode {
     people: <PeopleContent />,
     systems: <SystemsContent />,
     contact: <ContactContent />,
+    news: <NewsContent />,
   };
   return map[id] ?? null;
 }

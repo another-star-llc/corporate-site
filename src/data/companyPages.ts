@@ -64,6 +64,15 @@ export const companyPages: CompanyPage[] = [
       'Another Star合同会社へのお問い合わせ窓口。受託開発・コンサルティング・技術提携のご相談をメールで承っています。',
     schemaType: 'ContactPage',
   },
+  {
+    slug: 'news',
+    windowId: 'news',
+    label: 'NEWS',
+    title: 'お知らせ｜Another Star合同会社',
+    description:
+      'Another Star合同会社のお知らせ。NEDO主催 GENIAC-PRIZEでの「みらいビジョン賞」受賞や、セキュアエージェント仲介・管理システムに関する特許出願などを掲載しています。',
+    schemaType: 'WebPage',
+  },
 ];
 
 export function findCompanyPage(pathname: string): CompanyPage | undefined {
