@@ -66,7 +66,7 @@ export function CompanyPage({ page }: { page: CompanyPageData }) {
             ))}
           </nav>
           <p className="mx-auto mt-6 max-w-7xl text-xs tracking-[0.08em] text-slate-500">
-            © Another Star合同会社
+            © Another Star株式会社
           </p>
         </footer>
       </div>

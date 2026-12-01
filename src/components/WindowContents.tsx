@@ -1,6 +1,6 @@
 import { createContext, useContext, type ReactNode } from 'react';
 import { ExternalLink } from 'lucide-react';
-import { featuredNews, formatNewsDate, newsItems } from '../data/news';
+import { featuredNews, formatNewsDate, newsItems, newsKey, newsLinkProps } from '../data/news';
 
 import naoyaYasudaImg from '../assets/naoya_yasuda.png';
 import saitoImg from '../assets/saito_shinnnosuke.jpeg';
@@ -81,7 +81,7 @@ export function AboutContent() {
 
       <div className={`space-y-4 mb-7 ${bodyTextClass}`}>
         <p>
-          Another Star合同会社は、AIエージェント間の安全な連携を実現するセキュリティ基盤を開発するテクノロジー企業です。
+          Another Star株式会社は、AIエージェント間の安全な連携を実現するセキュリティ基盤を開発するテクノロジー企業です。
         </p>
         <p>
           2025年7月の設立からわずか8ヶ月で、NEDO主催 GENIAC-PRIZEにおいて特別賞「みらいビジョン賞」を受賞。AIエージェント同士の通信に信頼レイヤーを提供する独自のプラットフォームが、新規性・将来性の観点から高く評価されました。
@@ -97,6 +97,14 @@ export function AboutContent() {
       </div>
       <div className="mt-2">
         <InfoBlock label="所在地">〒107-0062 東京都港区南青山３丁目１番３６号 青山丸竹ビル６F</InfoBlock>
+      </div>
+      {/* 旧社名で書かれた記事やリリースと同じ会社だと分かるよう、組織変更の経緯を本文に残す。
+          構造化データの alternateName は「今も使う別名」なので、旧社名はそこではなくここに書く */}
+      <div className="mt-2">
+        <InfoBlock label="沿革">
+          <div>2025年7月14日 Another Star合同会社として設立</div>
+          <div>2026年12月1日 Another Star株式会社へ組織変更</div>
+        </InfoBlock>
       </div>
     </ContentShell>
   );
@@ -149,7 +157,7 @@ export function PeopleContent() {
         <PersonCard
           img={naoyaYasudaImg}
           name="安田 直也"
-          role="共同創業者 / 代表社員 兼 CTO"
+          role="共同創業者 / 代表取締役CEO 兼 CTO"
           description="複数のSIerを経てフリーランスのFDEとして活動。並行して公正取引委員会にてデジタルアナリストを兼務。"
           detail={
             <div className="grid grid-cols-2 gap-2">
@@ -170,7 +178,7 @@ export function PeopleContent() {
         <PersonCard
           img={saitoImg}
           name="齊藤 慎之介"
-          role="共同創業者 / 業務執行社員"
+          role="共同創業者"
           description="大手SIerにて全社の技術戦略や先端技術を推進。現在はデータ基盤構築やAIを活用した商用アプリ開発に従事。"
           detail={
             <div className="grid grid-cols-2 gap-2">
@@ -346,24 +354,25 @@ export function NewsContent() {
 
       <div className={`${labelClass} mb-1`}>News</div>
       <ul className="divide-y divide-white/10 mb-6">
-        {newsItems.map((item) => (
-          <li key={item.url}>
-            <a
-              href={item.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex flex-col gap-1 py-4"
-            >
-              <time dateTime={item.date} className="text-xs tracking-widest text-slate-400">
-                {formatNewsDate(item.date)}
-              </time>
-              <span className={`${bodyTextClass} transition-colors group-hover:text-blue-200`}>
-                {item.title}
-                <ExternalLink size={13} className="inline-block ml-2 -mt-0.5 text-slate-400 group-hover:text-blue-200" />
-              </span>
-            </a>
-          </li>
-        ))}
+        {newsItems.map((item) => {
+          // プレスリリースの URL がまだないお知らせは、リンクにせず文字だけ出す
+          const Row = item.url ? 'a' : 'div';
+          return (
+            <li key={newsKey(item)}>
+              <Row {...newsLinkProps(item)} className="group flex flex-col gap-1 py-4">
+                <time dateTime={item.date} className="text-xs tracking-widest text-slate-400">
+                  {formatNewsDate(item.date)}
+                </time>
+                <span className={`${bodyTextClass} ${item.url ? 'transition-colors group-hover:text-blue-200' : ''}`}>
+                  {item.title}
+                  {item.url && (
+                    <ExternalLink size={13} className="inline-block ml-2 -mt-0.5 text-slate-400 group-hover:text-blue-200" />
+                  )}
+                </span>
+              </Row>
+            </li>
+          );
+        })}
       </ul>
 
       <a

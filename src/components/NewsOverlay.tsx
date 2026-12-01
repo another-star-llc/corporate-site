@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ExternalLink, X } from 'lucide-react';
-import { featuredNews, formatNewsDate, newsItems } from '../data/news';
+import { featuredNews, formatNewsDate, newsItems, newsKey, newsLinkProps } from '../data/news';
 
 interface NewsOverlayProps {
   open: boolean;
@@ -102,27 +102,31 @@ export function NewsOverlay({ open, onClose }: NewsOverlayProps) {
                     {/* GENIAC の h2 の小見出しではないので、見出しタグにしない */}
                     <p className="text-[10px] tracking-[0.2em] text-blue-400 uppercase mb-2">News</p>
                     <ul className="divide-y divide-white/10">
-                      {newsItems.map((item) => (
-                        <li key={item.url}>
-                          <a
-                            href={item.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="group flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-6"
-                          >
-                            <time
-                              dateTime={item.date}
-                              className="shrink-0 text-xs tracking-widest font-light text-gray-500"
+                      {newsItems.map((item) => {
+                        // プレスリリースの URL がまだないお知らせは、リンクにせず文字だけ出す
+                        const Row = item.url ? 'a' : 'div';
+                        return (
+                          <li key={newsKey(item)}>
+                            <Row
+                              {...newsLinkProps(item)}
+                              className="group flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-6"
                             >
-                              {formatNewsDate(item.date)}
-                            </time>
-                            <span className="text-sm md:text-base font-light leading-relaxed text-gray-200 transition-colors group-hover:text-blue-300">
-                              {item.title}
-                              <ExternalLink size={13} className="inline-block ml-2 -mt-0.5 text-gray-500 group-hover:text-blue-300" />
-                            </span>
-                          </a>
-                        </li>
-                      ))}
+                              <time
+                                dateTime={item.date}
+                                className="shrink-0 text-xs tracking-widest font-light text-gray-500"
+                              >
+                                {formatNewsDate(item.date)}
+                              </time>
+                              <span className={`text-sm md:text-base font-light leading-relaxed text-gray-200 ${item.url ? 'transition-colors group-hover:text-blue-300' : ''}`}>
+                                {item.title}
+                                {item.url && (
+                                  <ExternalLink size={13} className="inline-block ml-2 -mt-0.5 text-gray-500 group-hover:text-blue-300" />
+                                )}
+                              </span>
+                            </Row>
+                          </li>
+                        );
+                      })}
                     </ul>
                   </div>
                 )}

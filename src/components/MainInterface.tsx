@@ -4,7 +4,7 @@ import { ChicWindow } from './ChicWindow';
 import { NewsOverlay } from './NewsOverlay';
 import { getWindowContent } from './WindowContents';
 import { companyPathForWindow } from '../data/companyPages';
-import { featuredNews, formatNewsDate, newsItems } from '../data/news';
+import { featuredNews, formatNewsDate, newsItems, newsKey } from '../data/news';
 import { useScrollLock } from '../hooks';
 import {
   Target,
@@ -346,7 +346,7 @@ export function MainInterface() {
             </span>
             <span className="min-w-0 flex-1 space-y-1">
               {[featuredNews, ...newsItems.slice(0, 1)].map((item) => (
-                <span key={item.url} className="flex items-baseline gap-3 text-xs">
+                <span key={newsKey(item)} className="flex items-baseline gap-3 text-xs">
                   <time dateTime={item.date} className="shrink-0 tracking-widest font-light text-gray-500">
                     {formatNewsDate(item.date)}
                   </time>

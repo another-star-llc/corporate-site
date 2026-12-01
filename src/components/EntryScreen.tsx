@@ -264,7 +264,7 @@ export function EntryScreen() {
             }}
             transition={{ duration: 2, repeat: Infinity }}
           >
-            Another Star LLC
+            Another Star Inc.
           </motion.h1>
 
           <motion.p

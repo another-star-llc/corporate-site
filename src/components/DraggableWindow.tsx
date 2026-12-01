@@ -237,7 +237,7 @@ export function DraggableWindow({
         }`}>
           {isChic ? (
             <>
-              <div className="text-gray-500">Another Star LLC</div>
+              <div className="text-gray-500">Another Star Inc.</div>
               <div className="text-gray-600">{new Date().getFullYear()}</div>
             </>
           ) : (

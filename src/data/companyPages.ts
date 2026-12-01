@@ -23,16 +23,16 @@ export const companyPages: CompanyPage[] = [
     slug: 'about',
     windowId: 'about',
     label: 'ABOUT',
-    title: '会社概要｜Another Star合同会社',
+    title: '会社概要｜Another Star株式会社',
     description:
-      'Another Star合同会社の会社概要。AIエージェント間の安全な連携を実現するセキュリティ基盤を開発し、NEDO主催 GENIAC-PRIZEで「みらいビジョン賞」を受賞しました。',
+      'Another Star株式会社の会社概要。AIエージェント間の安全な連携を実現するセキュリティ基盤を開発し、NEDO主催 GENIAC-PRIZEで「みらいビジョン賞」を受賞しました。',
     schemaType: 'AboutPage',
   },
   {
     slug: 'mission',
     windowId: 'mission',
     label: 'MISSION',
-    title: 'ミッション｜Another Star合同会社',
+    title: 'ミッション｜Another Star株式会社',
     description:
       'A2A通信の広がりとともに生じる、外部AIエージェントの真正性や間接的プロンプトインジェクションといった新しいリスクに、Another Starがどう向き合うかを紹介します。',
     schemaType: 'WebPage',
@@ -41,16 +41,16 @@ export const companyPages: CompanyPage[] = [
     slug: 'members',
     windowId: 'people',
     label: 'MEMBERS',
-    title: 'メンバー紹介｜Another Star合同会社',
+    title: 'メンバー紹介｜Another Star株式会社',
     description:
-      'Another Star合同会社の共同創業者・開発メンバー・アドバイザーの経歴と専門領域を紹介します。',
+      'Another Star株式会社の共同創業者・開発メンバー・アドバイザーの経歴と専門領域を紹介します。',
     schemaType: 'AboutPage',
   },
   {
     slug: 'systems',
     windowId: 'systems',
     label: 'SYSTEMS',
-    title: 'システム・技術紹介｜Another Star合同会社',
+    title: 'システム・技術紹介｜Another Star株式会社',
     description:
       'AIエージェント間セキュアマッチング・連携基盤、Browser Agent Detector、AI Bias Watcher など、Another Starが開発するシステムと技術を紹介します。',
     schemaType: 'WebPage',
@@ -59,18 +59,18 @@ export const companyPages: CompanyPage[] = [
     slug: 'contact',
     windowId: 'contact',
     label: 'CONTACT',
-    title: 'お問い合わせ｜Another Star合同会社',
+    title: 'お問い合わせ｜Another Star株式会社',
     description:
-      'Another Star合同会社へのお問い合わせ窓口。受託開発・コンサルティング・技術提携のご相談をメールで承っています。',
+      'Another Star株式会社へのお問い合わせ窓口。受託開発・コンサルティング・技術提携のご相談をメールで承っています。',
     schemaType: 'ContactPage',
   },
   {
     slug: 'news',
     windowId: 'news',
     label: 'NEWS',
-    title: 'お知らせ｜Another Star合同会社',
+    title: 'お知らせ｜Another Star株式会社',
     description:
-      'Another Star合同会社のお知らせ。NEDO主催 GENIAC-PRIZEでの「みらいビジョン賞」受賞や、セキュアエージェント仲介・管理システムに関する特許出願などを掲載しています。',
+      'Another Star株式会社のお知らせ。NEDO主催 GENIAC-PRIZEでの「みらいビジョン賞」受賞、セキュアエージェント仲介・管理システムに関する特許出願、株式会社への組織変更などを掲載しています。',
     schemaType: 'WebPage',
   },
 ];
@@ -96,7 +96,7 @@ export function companyPageJsonLd(page: CompanyPage) {
     name: page.title,
     description: page.description,
     inLanguage: 'ja',
-    isPartOf: { '@type': 'WebSite', name: 'Another Star合同会社', url: `${SITE_URL}/` },
+    isPartOf: { '@type': 'WebSite', name: 'Another Star株式会社', url: `${SITE_URL}/` },
     about: { '@id': `${SITE_URL}/#organization` },
     publisher: { '@id': `${SITE_URL}/#organization` },
   };

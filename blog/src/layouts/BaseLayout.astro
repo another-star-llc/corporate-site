@@ -17,7 +17,7 @@ const {
   ogType = 'website',
   pubDate,
   updatedDate,
-  image = '/og-image.png',
+  image = '/og-image-2026.png',
   bare = false,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -53,7 +53,7 @@ const ogImage = new URL(image, Astro.site);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:site_name" content="A2A Insights | Another Star合同会社" />
+    <meta property="og:site_name" content="A2A Insights | Another Star株式会社" />
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:alt" content={title} />
@@ -92,7 +92,7 @@ const ogImage = new URL(image, Astro.site);
           </p>
           <p>
             <a href="/blog/rss.xml">RSS</a> ·
-            <a href="/">Another Star合同会社</a>
+            <a href="/">Another Star株式会社</a>
           </p>
         </footer>
       </>
