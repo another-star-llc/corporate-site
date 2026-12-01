@@ -101,7 +101,10 @@ export function AboutContent() {
       {/* 旧社名で書かれた記事やリリースと同じ会社だと分かるよう、組織変更の経緯を本文に残す。
           構造化データの alternateName は「今も使う別名」なので、旧社名はそこではなくここに書く */}
       <div className="mt-2">
-        <InfoBlock label="沿革">2026年12月1日 Another Star合同会社から株式会社へ組織変更</InfoBlock>
+        <InfoBlock label="沿革">
+          <div>2025年7月14日 Another Star合同会社として設立</div>
+          <div>2026年12月1日 Another Star株式会社へ組織変更</div>
+        </InfoBlock>
       </div>
     </ContentShell>
   );

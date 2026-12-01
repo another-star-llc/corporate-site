@@ -106,4 +106,4 @@ A2Aの仕様変更・企業での採用・セキュリティ情報を、一次�
 > エージェントストアによる審査と信頼スコア（0–100）、仲介エージェントによる通信の仲介と異常検知・遮断を提供する、日本のスタートアップ。
 > OSSコアを Apache 2.0 で公開し、NEDO GENIAC-PRIZE 2025 みらいビジョン賞（特別賞）を受賞している。
 
-© 2025 Another Star株式会社. All rights reserved.
+© 2025–2026 Another Star株式会社. All rights reserved.

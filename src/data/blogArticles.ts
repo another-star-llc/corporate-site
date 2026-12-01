@@ -28,8 +28,9 @@ export interface BlogArticle {
   sources: BlogSource[];
 }
 
-/** 解説記事の既定執筆者。記事ごとに変える場合は各記事の author を指定する。 */
-export const DEFAULT_ARTICLE_AUTHOR = '齊藤 慎之介';
+/** 解説記事の既定執筆者。記事ごとに変える場合は各記事の author を指定する。
+ *  2026-12-01 に齊藤が外部協力になったため、既定を代表の安田にした（齊藤が書いた過去記事は author で固定している）。 */
+export const DEFAULT_ARTICLE_AUTHOR = '安田 直也';
 
 /** 解説記事の執筆者。ページの表示と JSON-LD の両方がこれを使い、食い違わないようにする。 */
 export function getArticleAuthor(article: Pick<BlogArticle, 'author'>): string {
@@ -47,6 +48,7 @@ export const blogArticles: BlogArticle[] = [
       'A2Aは、異なる会社やフレームワークで作られたAIエージェントが、互いの内部実装を公開せずに仕事を依頼し、進捗と成果物を受け渡すためのオープンなプロトコルです。',
     category: 'A2A基礎',
     tags: ['A2A 1.0', 'Agent Card', 'Task', '相互運用性'],
+    author: '齊藤 慎之介',
     publishedAt: '2026-08-12',
     updatedAt: '2026-08-12',
     readingTime: '7分',
@@ -93,6 +95,7 @@ export const blogArticles: BlogArticle[] = [
       '結論から言えば、A2Aは「エージェントとエージェント」、MCPは「AIアプリケーションとツール・データ」をつなぎます。どちらか一方を選ぶのではなく、同じシステムの異なる境界で併用するのが基本です。',
     category: 'A2A基礎',
     tags: ['MCP 2026-07-28', 'A2A 1.0', '設計判断', '比較'],
+    author: '齊藤 慎之介',
     publishedAt: '2026-08-12',
     updatedAt: '2026-08-12',
     readingTime: '8分',
@@ -144,6 +147,7 @@ export const blogArticles: BlogArticle[] = [
       'Copilot StudioのA2A接続は2026年4月に一般提供されました。本記事では、外部に公開したA2A対応エージェントをCopilot Studioのオーケストレーターへ追加し、委任できる状態までを扱います。',
     category: 'A2A基礎',
     tags: ['Copilot Studio', 'A2A接続', '認証', 'テスト'],
+    author: '齊藤 慎之介',
     publishedAt: '2026-08-12',
     updatedAt: '2026-08-15',
     readingTime: '12分',
