@@ -36,7 +36,7 @@ export function BlogShell({ children }: { children: ReactNode }) {
 
         <footer className="border-t border-white/10 px-5 py-10 md:px-10">
           <div className="mx-auto flex max-w-7xl flex-col gap-3 text-xs tracking-[0.08em] text-slate-400 sm:flex-row sm:items-center sm:justify-between">
-            <span>© 2026 Another Star LLC.</span>
+            <span>© 2026 Another Star Inc..</span>
             <a className="transition-colors hover:text-white" href="mailto:contact@another-star.jp">
               contact@another-star.jp
             </a>

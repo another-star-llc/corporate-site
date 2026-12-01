@@ -1,4 +1,4 @@
-# Another Star合同会社 公式ウェブサイト
+# Another Star株式会社 公式ウェブサイト
 
 https://www.another-star.jp/ のソースです。コーポレートサイト（Vite + React）と、技術ブログ「A2A Insights」（Astro、`/blog/`）を1つのリポジトリで管理し、Vercel で配信しています。
 
@@ -102,4 +102,4 @@ main へのマージで Vercel が本番にデプロイします。Pull Request 
 
 ## ライセンス
 
-© 2025–2026 Another Star合同会社. All rights reserved.
+© 2025–2026 Another Star株式会社. All rights reserved.

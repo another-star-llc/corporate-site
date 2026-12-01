@@ -12,7 +12,18 @@ export interface NewsItem {
   shortTitle?: string;
   /** 本文。GENIAC-PRIZE 受賞のように、カードで詳しく出すお知らせだけに書く */
   body?: string;
-  url: string;
+  /** プレスリリースの URL。まだ公開されていないときは省き、一覧ではリンクなしで出す */
+  url?: string;
+}
+
+/** 一覧の key。URL がないお知らせもあるので、日付とタイトルで作る */
+export function newsKey(item: NewsItem): string {
+  return `${item.date}:${item.title}`;
+}
+
+/** 一覧の行をリンクにするときの属性。URL がなければ何も付けない */
+export function newsLinkProps(item: NewsItem) {
+  return item.url ? { href: item.url, target: '_blank', rel: 'noopener noreferrer' } : {};
 }
 
 /** 2026-11-12 → 2026.11.12（GENIAC-PRIZE のカードの日付と同じ表記） */
@@ -20,10 +31,11 @@ export function formatNewsDate(date: string): string {
   return date.replace(/-/g, '.');
 }
 
-export const featuredNews: NewsItem = {
+export const featuredNews: NewsItem & { url: string } = {
   date: '2026-03-24',
   title: 'GENIAC-PRIZE みらいビジョン賞（特別賞）を受賞しました',
   shortTitle: 'GENIAC-PRIZE 特別賞を受賞',
+  // 受賞時（合同会社のとき）の発表文なので、社名は当時のままにする
   body:
     'Another Star合同会社は、経済産業省およびNEDOが主催する「GENIAC（Generative AI Accelerator Challenge）」において、' +
     '設立わずか8ヶ月で「みらいビジョン賞（特別賞）」を受賞いたしました。' +
@@ -32,6 +44,11 @@ export const featuredNews: NewsItem = {
 };
 
 export const newsItems: NewsItem[] = [
+  {
+    date: '2026-12-01',
+    title: 'Another Star株式会社に組織変更しました',
+    shortTitle: '株式会社に組織変更しました',
+  },
   {
     date: '2026-11-12',
     title: '「セキュアエージェント仲介・管理システム」に関する特許3件を出願しました',

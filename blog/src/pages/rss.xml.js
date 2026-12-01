@@ -7,7 +7,7 @@ export async function GET(context) {
     .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
   return rss({
-    title: 'A2A Insights | Another Star合同会社',
+    title: 'A2A Insights | Another Star株式会社',
     description:
       'AIエージェント間連携プロトコル A2A（Agent2Agent）の最新動向を日本語で定点観測するブログ',
     site: context.site,

@@ -67,7 +67,7 @@ const jsonLd = post ? [
   },
   publisher: {
     '@type': 'Organization',
-    name: 'Another Star合同会社',
+    name: 'Another Star株式会社',
     url: 'https://www.another-star.jp/',
   },
   mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).toString(),
@@ -93,7 +93,7 @@ const jsonLd = post ? [
     dateModified: article.updatedAt,
     inLanguage: 'ja',
     author: { '@type': 'Person', name: getArticleAuthor(article), url: 'https://www.another-star.jp/' },
-    publisher: { '@type': 'Organization', name: 'Another Star合同会社' },
+    publisher: { '@type': 'Organization', name: 'Another Star株式会社' },
     mainEntityOfPage: `https://www.another-star.jp/blog/${article.slug}/`,
     isPartOf: { '@type': 'Blog', name: 'A2A Insights' },
   },

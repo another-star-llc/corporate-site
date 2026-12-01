@@ -38,7 +38,7 @@ function buildLastmodMap() {
 
 const lastmodByUrl = buildLastmodMap();
 
-// A2A Insights — Another Star合同会社のブログ
+// A2A Insights — Another Star株式会社のブログ
 // 本体SPA（Vite）と同居し、/blog 配下のみ静的生成する
 export default defineConfig({
   site,

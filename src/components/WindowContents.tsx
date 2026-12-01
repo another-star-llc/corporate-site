@@ -1,6 +1,6 @@
 import { createContext, useContext, type ReactNode } from 'react';
 import { ExternalLink } from 'lucide-react';
-import { featuredNews, formatNewsDate, newsItems } from '../data/news';
+import { featuredNews, formatNewsDate, newsItems, newsKey, newsLinkProps } from '../data/news';
 
 import naoyaYasudaImg from '../assets/naoya_yasuda.png';
 import saitoImg from '../assets/saito_shinnnosuke.jpeg';
@@ -81,7 +81,7 @@ export function AboutContent() {
 
       <div className={`space-y-4 mb-7 ${bodyTextClass}`}>
         <p>
-          Another Star合同会社は、AIエージェント間の安全な連携を実現するセキュリティ基盤を開発するテクノロジー企業です。
+          Another Star株式会社は、AIエージェント間の安全な連携を実現するセキュリティ基盤を開発するテクノロジー企業です。
         </p>
         <p>
           2025年7月の設立からわずか8ヶ月で、NEDO主催 GENIAC-PRIZEにおいて特別賞「みらいビジョン賞」を受賞。AIエージェント同士の通信に信頼レイヤーを提供する独自のプラットフォームが、新規性・将来性の観点から高く評価されました。
@@ -149,7 +149,7 @@ export function PeopleContent() {
         <PersonCard
           img={naoyaYasudaImg}
           name="安田 直也"
-          role="共同創業者 / 代表社員 兼 CTO"
+          role="共同創業者 / 代表取締役CEO 兼 CTO"
           description="複数のSIerを経てフリーランスのFDEとして活動。並行して公正取引委員会にてデジタルアナリストを兼務。"
           detail={
             <div className="grid grid-cols-2 gap-2">
@@ -346,24 +346,25 @@ export function NewsContent() {
 
       <div className={`${labelClass} mb-1`}>News</div>
       <ul className="divide-y divide-white/10 mb-6">
-        {newsItems.map((item) => (
-          <li key={item.url}>
-            <a
-              href={item.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex flex-col gap-1 py-4"
-            >
-              <time dateTime={item.date} className="text-xs tracking-widest text-slate-400">
-                {formatNewsDate(item.date)}
-              </time>
-              <span className={`${bodyTextClass} transition-colors group-hover:text-blue-200`}>
-                {item.title}
-                <ExternalLink size={13} className="inline-block ml-2 -mt-0.5 text-slate-400 group-hover:text-blue-200" />
-              </span>
-            </a>
-          </li>
-        ))}
+        {newsItems.map((item) => {
+          // プレスリリースの URL がまだないお知らせは、リンクにせず文字だけ出す
+          const Row = item.url ? 'a' : 'div';
+          return (
+            <li key={newsKey(item)}>
+              <Row {...newsLinkProps(item)} className="group flex flex-col gap-1 py-4">
+                <time dateTime={item.date} className="text-xs tracking-widest text-slate-400">
+                  {formatNewsDate(item.date)}
+                </time>
+                <span className={`${bodyTextClass} ${item.url ? 'transition-colors group-hover:text-blue-200' : ''}`}>
+                  {item.title}
+                  {item.url && (
+                    <ExternalLink size={13} className="inline-block ml-2 -mt-0.5 text-slate-400 group-hover:text-blue-200" />
+                  )}
+                </span>
+              </Row>
+            </li>
+          );
+        })}
       </ul>
 
       <a
