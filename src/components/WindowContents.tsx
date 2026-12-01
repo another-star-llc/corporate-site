@@ -98,6 +98,11 @@ export function AboutContent() {
       <div className="mt-2">
         <InfoBlock label="所在地">〒107-0062 東京都港区南青山３丁目１番３６号 青山丸竹ビル６F</InfoBlock>
       </div>
+      {/* 旧社名で書かれた記事やリリースと同じ会社だと分かるよう、組織変更の経緯を本文に残す。
+          構造化データの alternateName は「今も使う別名」なので、旧社名はそこではなくここに書く */}
+      <div className="mt-2">
+        <InfoBlock label="沿革">2026年12月1日 Another Star合同会社から株式会社へ組織変更</InfoBlock>
+      </div>
     </ContentShell>
   );
 }
@@ -170,7 +175,7 @@ export function PeopleContent() {
         <PersonCard
           img={saitoImg}
           name="齊藤 慎之介"
-          role="共同創業者 / 業務執行社員"
+          role="共同創業者"
           description="大手SIerにて全社の技術戦略や先端技術を推進。現在はデータ基盤構築やAIを活用した商用アプリ開発に従事。"
           detail={
             <div className="grid grid-cols-2 gap-2">

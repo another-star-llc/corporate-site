@@ -5,7 +5,7 @@
 //   全件並べ、お知らせバーには先頭の1件だけ出す。
 
 export interface NewsItem {
-  /** プレスリリースの公開日。YYYY-MM-DD で書く（例: 2026-11-12）。<time> の dateTime にそのまま入る */
+  /** お知らせの日付（プレスリリースがあればその公開日）。YYYY-MM-DD で書く（例: 2026-11-12）。<time> の dateTime にそのまま入る */
   date: string;
   title: string;
   /** スマホのお知らせバーに出す短いタイトル。全角15文字ほどに収める。なければ title を省略して出す */

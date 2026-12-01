@@ -63,13 +63,10 @@ for n in (192, 512):
 render(512, WHITE).convert("RGB").save(os.path.join(OUT, "company-logo-512.png"))
 
 # --- 2. OGP -----------------------------------------------------------------
-og = Image.open(os.path.join(SRC, "another-star-ogp-1200x630.png")).convert("RGBA")
-a = np.asarray(og).copy()
-opaque = np.nonzero((a[..., 3] > 250).sum(1) > a.shape[1] * 0.9)[0]
-top, bottom = opaque[0], opaque[-1]
-a[:top] = a[top]          # extend the gradient into the transparent edge bands
-a[bottom + 1:] = a[bottom]
-Image.fromarray(a).convert("RGB").save(os.path.join(OUT, "og-image.png"), optimize=True)
+# OGP 画像は、ここでは作らない。元画像（SRC の another-star-ogp-1200x630.png）は
+# 「合同会社」表記のままで、株式会社への組織変更（2026-12-01）に合わせて文字を直した版を
+# public/og-image-2026.png（と旧 URL 用の public/og-image.png）として直接置いている。
+# ここで作り直すと旧社名の画像に戻るため、OGP を更新するときは元画像を作り直してから差し替える。
 
 for f in sorted(os.listdir(OUT)):
     if f.endswith((".png", ".ico")) and ("icon" in f or "favicon" in f or "logo" in f or f.startswith("og-")):

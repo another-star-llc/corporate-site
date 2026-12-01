@@ -70,7 +70,7 @@ export const companyPages: CompanyPage[] = [
     label: 'NEWS',
     title: 'お知らせ｜Another Star株式会社',
     description:
-      'Another Star株式会社のお知らせ。NEDO主催 GENIAC-PRIZEでの「みらいビジョン賞」受賞や、セキュアエージェント仲介・管理システムに関する特許出願などを掲載しています。',
+      'Another Star株式会社のお知らせ。NEDO主催 GENIAC-PRIZEでの「みらいビジョン賞」受賞、セキュアエージェント仲介・管理システムに関する特許出願、株式会社への組織変更などを掲載しています。',
     schemaType: 'WebPage',
   },
 ];
