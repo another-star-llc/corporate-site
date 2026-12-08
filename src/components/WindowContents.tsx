@@ -175,7 +175,7 @@ export function PeopleContent() {
                     { label: '研究', body: '卒業研究：AI検索の推奨バイアスの定量評価' },
                   ].map((item) => (
                     <div key={item.label} className="flex gap-3">
-                      <dt className="text-sm leading-7 text-blue-300/88 shrink-0 w-16">{item.label}</dt>
+                      <dt className="text-sm leading-7 text-white/90 shrink-0 w-16">{item.label}</dt>
                       <dd className={subTextClass}>{item.body}</dd>
                     </div>
                   ))}
