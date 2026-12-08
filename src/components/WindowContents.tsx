@@ -158,19 +158,28 @@ export function PeopleContent() {
           img={naoyaYasudaImg}
           name="安田 直也"
           role="共同創業者 / 代表取締役CEO 兼 CTO"
-          description="複数のSIerを経てフリーランスのFDEとして活動。並行して公正取引委員会にてデジタルアナリストを兼務。"
+          description="メガバンクでAIエージェントの認可設計を担うFDE。ネット銀行のデビットカード領域では、数百万ユーザ規模の開発を経験した。2024年からは公正取引委員会のデジタルアナリストとして、AIエージェントをめぐる国内外の規制動向や、エージェント決済など新しい市場の論点に触れている。大学の研究では、AI検索が特定の企業を優遇して推奨するバイアスを定量評価した。"
           detail={
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 gap-2">
               <div className={`${cardClass} px-4 py-3`}>
                 <div className={`${labelClass} mb-1`}>専門</div>
-                <p className={subTextClass}>データ基盤構築、AIシステム設計</p>
+                <p className={subTextClass}>AIエージェントの認可・決済・信頼性評価</p>
               </div>
               <div className={`${cardClass} px-4 py-3`}>
-                <div className={`${labelClass} mb-1`}>経験</div>
-                <div className="space-y-2">
-                  <p className={subTextClass}>メガバンクでのAIエージェント認可設計</p>
-                  <p className={subTextClass}>日系中華系SIer企業でのリード開発</p>
-                </div>
+                <div className={`${labelClass} mb-2`}>経験</div>
+                <dl className="space-y-2">
+                  {[
+                    { label: '認可', body: 'メガバンクでのAIエージェント認可設計（FDE）' },
+                    { label: '決済', body: 'ネット銀行のデビットカード領域の開発・数百万ユーザ規模の性能試験' },
+                    { label: '競争政策', body: '公正取引委員会 デジタルアナリスト（2024年〜）：AIエージェント・エージェント決済をめぐる動向' },
+                    { label: '研究', body: '卒業研究：AI検索の推奨バイアスの定量評価' },
+                  ].map((item) => (
+                    <div key={item.label} className="flex gap-3">
+                      <dt className="text-sm leading-7 text-blue-300/88 shrink-0 w-16">{item.label}</dt>
+                      <dd className={subTextClass}>{item.body}</dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
             </div>
           }
