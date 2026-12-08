@@ -7,23 +7,15 @@ import { companyPathForWindow } from '../data/companyPages';
 import { featuredNews, formatNewsDate, newsItems, newsKey } from '../data/news';
 import { useScrollLock } from '../hooks';
 import {
-  Target,
-  Users,
-  UserCog,
-  Shield,
-  Mail,
   Menu,
   X,
-  type LucideIcon
 } from 'lucide-react';
 
 interface WindowState {
   id: string;
   title: string;
   content: ReactNode;
-  icon: LucideIcon;
-  position: { x: number; y: number };
-  zIndex: number;
+  index: string;
 }
 
 type FocusPlanetSide = 'left' | 'right' | null;
@@ -66,7 +58,6 @@ function isModifiedClick(e: MouseEvent<HTMLAnchorElement>) {
 
 export function MainInterface() {
   const [windows, setWindows] = useState<WindowState[]>([]);
-  const [highestZIndex, setHighestZIndex] = useState(100);
   const [focusPlanetId, setFocusPlanetId] = useState<string | null>(null);
   const [focusPlanetSide, setFocusPlanetSide] = useState<FocusPlanetSide>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -83,11 +74,11 @@ export function MainInterface() {
   useEffect(() => setCanRenderSpace(true), []);
 
   const menuItems = [
-    { id: 'about', label: 'ABOUT', icon: Target },
-    { id: 'systems', label: 'SYSTEMS', icon: UserCog },
-    { id: 'people', label: 'MEMBERS', icon: Users },
-    { id: 'contact', label: 'CONTACT', icon: Mail },
-    { id: 'mission', label: 'MISSION', icon: Shield },
+    { id: 'about', label: 'ABOUT' },
+    { id: 'systems', label: 'SYSTEMS' },
+    { id: 'people', label: 'MEMBERS' },
+    { id: 'contact', label: 'CONTACT' },
+    { id: 'mission', label: 'MISSION' },
   ];
 
   const defaultPlanetSides: Record<string, Exclude<FocusPlanetSide, null>> = {
@@ -108,9 +99,8 @@ export function MainInterface() {
       id: `${itemId}-${Date.now()}`,
       title: item.label,
       content: getWindowContent(itemId),
-      icon: item.icon,
-      position: { x: 0, y: 0 },
-      zIndex: highestZIndex + 1,
+      // 上の帯に出す番号。ヘッダーのメニューの並び順（01 ABOUT 〜 05 MISSION）
+      index: String(menuItems.indexOf(item) + 1).padStart(2, '0'),
     };
 
     if (clickPos) {
@@ -120,27 +110,13 @@ export function MainInterface() {
     }
 
     setWindows([newWindow]);
-    setHighestZIndex(highestZIndex + 1);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [defaultPlanetSides, highestZIndex, menuItems]);
+  }, [defaultPlanetSides, menuItems]);
 
   const closeWindow = (id: string) => {
     setWindows(windows.filter(w => w.id !== id));
     setFocusPlanetId(null);
     setFocusPlanetSide(null);
-  };
-
-  const bringToFront = (id: string) => {
-    setWindows(windows.map(w =>
-      w.id === id ? { ...w, zIndex: highestZIndex + 1 } : w
-    ));
-    setHighestZIndex(highestZIndex + 1);
-  };
-
-  const updateWindowPosition = (id: string, position: { x: number; y: number }) => {
-    setWindows(windows.map(w =>
-      w.id === id ? { ...w, position } : w
-    ));
   };
 
   const handleNavClick = useCallback((itemId: string) => {
@@ -366,14 +342,9 @@ export function MainInterface() {
         {windows.map((w) => (
           <ChicWindow
             key={w.id}
-            id={w.id}
             title={w.title}
-            icon={w.icon}
-            initialPosition={w.position}
-            zIndex={w.zIndex}
+            index={w.index}
             onClose={() => closeWindow(w.id)}
-            onFocus={() => bringToFront(w.id)}
-            onPositionChange={(pos) => updateWindowPosition(w.id, pos)}
           >
             {w.content}
           </ChicWindow>

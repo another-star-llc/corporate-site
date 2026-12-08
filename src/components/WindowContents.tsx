@@ -25,7 +25,7 @@ export const ContentHeadingLevelContext = createContext<'h1' | 'h2'>('h2');
 function ContentHeading({ children }: { children: ReactNode }) {
   const Heading = useContext(ContentHeadingLevelContext);
   return (
-    <Heading className="text-[2rem] text-white font-light tracking-[0.04em] mb-6 leading-tight">{children}</Heading>
+    <Heading className="text-[2rem] md:text-[2.625rem] text-white font-extralight tracking-[0.02em] mb-8 leading-tight">{children}</Heading>
   );
 }
 
@@ -249,7 +249,7 @@ export function SystemsContent() {
             {['Comet', 'ChatGPT Atlas', 'Playwright MCP', 'Gemini Computer Use'].map((tag) => (
               <span
                 key={tag}
-                className="px-2.5 py-1 rounded-full border border-blue-400/15 bg-blue-500/[0.08] text-slate-200/86 text-xs tracking-wide"
+                className="px-2.5 py-1 rounded-sm border border-white/12 bg-white/[0.03] text-slate-200/86 text-xs tracking-wide"
               >
                 {tag}
               </span>
@@ -346,7 +346,7 @@ export function NewsContent() {
           href={featuredNews.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black text-xs tracking-widest font-medium hover:bg-blue-300 transition-colors"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-sm bg-white text-black text-xs tracking-widest font-medium hover:bg-blue-300 transition-colors"
         >
           PRESS RELEASE <ExternalLink size={14} />
         </a>
