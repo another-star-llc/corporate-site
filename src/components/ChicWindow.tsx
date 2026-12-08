@@ -1,95 +1,21 @@
-import { useState, type ReactNode } from 'react';
-import { motion } from 'motion/react';
-import { X, Maximize2, type LucideIcon } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { ContentOverlay } from './ContentOverlay';
 
 interface ChicWindowProps {
-  id: string;
   title: string;
-  icon: LucideIcon;
+  // 上の帯で名前の前に出す番号（例：03）
+  index?: string;
   children: ReactNode;
-  initialPosition: { x: number; y: number };
-  zIndex: number;
   onClose: () => void;
-  onFocus: () => void;
-  onPositionChange: (position: { x: number; y: number }) => void;
 }
 
-export function ChicWindow({
-  id: _id,
-  title,
-  icon: Icon,
-  children,
-  initialPosition: _initialPosition,
-  zIndex,
-  onClose,
-  onFocus,
-  onPositionChange: _onPositionChange,
-}: ChicWindowProps) {
-  const [isMaximized, setIsMaximized] = useState(false);
-
+// トップでメニューや惑星を押したときに出すウィンドウ（ABOUT / MEMBERS など）。
+// 枠（大きさ・閉じ方・スクロール）は NEWS と共通の ContentOverlay。AnimatePresence の中で使う。
+// 本文（WindowContents）は左右に 24〜28px の余白を持つので、ここではその差だけ足して帯の左端にそろえる。
+export function ChicWindow({ title, index, children, onClose }: ChicWindowProps) {
   return (
-    <motion.div
-      className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-      style={{
-        zIndex,
-        x: 0,
-        y: 0,
-      }}
-      initial={{ scale: 0.96, opacity: 0, y: 12 }}
-      animate={{
-        scale: 1,
-        opacity: 1,
-        y: 0,
-        width: isMaximized ? '90vw' : 'auto',
-        height: isMaximized ? '85vh' : 'auto',
-      }}
-      exit={{ scale: 0.96, opacity: 0, y: 12 }}
-      transition={{ type: 'spring', stiffness: 420, damping: 38 }}
-      onMouseDown={onFocus}
-      onClick={(e) => e.stopPropagation()}
-      onPointerDown={(e) => e.stopPropagation()}
-    >
-      <div className="news-popup-frame">
-        <div className="news-popup-glow news-popup-glow-top" />
-        <div className="news-popup-glow news-popup-glow-bottom" />
-
-        {/* タイトルバー */}
-        <div className="news-popup-titlebar">
-          <div className="flex items-center gap-3">
-            <div className="news-popup-pill">
-              <Icon className="w-3.5 h-3.5 text-blue-300 flex-shrink-0" />
-              <span>{title}</span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-1">
-            <motion.button
-              className="news-popup-icon-button news-popup-maximize-button"
-              whileTap={{ scale: 0.85 }}
-              onClick={() => setIsMaximized(!isMaximized)}
-              aria-label={isMaximized ? 'ウィンドウの拡大を解除' : 'ウィンドウを拡大'}
-            >
-              <Maximize2 className="w-3 h-3" />
-            </motion.button>
-            <motion.button
-              className="news-popup-icon-button"
-              whileTap={{ scale: 0.85 }}
-              onClick={onClose}
-            >
-              <X className="w-3 h-3" />
-            </motion.button>
-          </div>
-        </div>
-
-        {/* コンテンツ */}
-        <div
-          data-draggable-window-content
-          className="news-popup-content overflow-y-auto popup-scroll select-text"
-          style={{ maxHeight: isMaximized ? 'calc(85vh - 44px)' : 'min(68vh, 460px)' }}
-        >
-          {children}
-        </div>
-      </div>
-    </motion.div>
+    <ContentOverlay title={title} index={index} closeLabel={`${title} を閉じる`} onClose={onClose}>
+      <div className="px-2 pt-4 pb-4 sm:px-3 md:px-6 md:pt-8 md:pb-8">{children}</div>
+    </ContentOverlay>
   );
 }
