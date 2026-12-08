@@ -617,7 +617,13 @@ export function SpaceBackground({
           camera.position.x += (targetPos.x - camera.position.x) * 0.04;
           camera.position.y += (targetPos.y - camera.position.y) * 0.04;
           camera.position.z += (targetPos.z - camera.position.z) * 0.04;
-          camera.lookAt(worldPos.x + framingOffset * offsetDirection, worldPos.y, worldPos.z);
+
+          // 左右は、ワールドの x ではなくカメラから見た向きでずらす。
+          // ワールドの x でずらすと、カメラの向きによって惑星が指定と反対側に出てしまう。
+          const forward = worldPos.clone().sub(camera.position).normalize();
+          const screenRight = forward.clone().cross(camera.up).normalize();
+          const lookTarget = worldPos.clone().addScaledVector(screenRight, framingOffset * offsetDirection);
+          camera.lookAt(lookTarget);
 
           // フォーカス中の惑星を拡大表示
           planetMesh.scale.setScalar(1.5);
