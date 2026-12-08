@@ -166,8 +166,8 @@ export function PeopleContent() {
                 {[
                   { label: '認可', body: 'メガバンクでのAIエージェント認可設計（FDE）' },
                   { label: '決済', body: 'ネット銀行のデビットカード領域の開発、数百万ユーザ規模の性能試験' },
-                  { label: '競争政策', body: '公正取引委員会 デジタルアナリスト（2024年〜）。AIエージェント・エージェント決済をめぐる動向' },
-                  { label: '研究', body: '卒業研究：AI検索が特定の企業を優遇して推奨するバイアスの定量評価' },
+                  { label: '競争政策', body: '公正取引委員会 デジタルアナリスト。AIエージェント・エージェント決済をめぐる動向' },
+                  { label: '研究', body: 'AI検索が特定の企業を優遇して推奨するバイアスの定量評価' },
                 ].map((item) => (
                   <div key={item.label} className="flex gap-3">
                     <dt className="text-sm leading-7 text-white/90 shrink-0 w-16">{item.label}</dt>
