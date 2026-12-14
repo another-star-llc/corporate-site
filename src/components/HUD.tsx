@@ -14,7 +14,6 @@ const logMessages = [
   // メンバー紹介
   { type: 'member', color: 'purple', text: 'MEMBERS: Naoya Yasuda - CEO & CTO / Software Engineer' },
   { type: 'member', color: 'pink', text: 'MEMBERS: Shinnosuke Saito - Co-Founder' },
-  { type: 'member', color: 'teal', text: 'MEMBERS: Taichi Hiromatsu - AI Safety Architect' },
   { type: 'member', color: 'indigo', text: 'MEMBERS: Koji Sato - Documentation Specialist' },
   { type: 'member', color: 'violet', text: 'ADVISOR: Satoshi Kanno - Risk & Strategy' },
   // プロジェクト・案件

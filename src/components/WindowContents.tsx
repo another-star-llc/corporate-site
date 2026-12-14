@@ -4,7 +4,6 @@ import { featuredNews, formatNewsDate, newsItems, newsKey, newsLinkProps } from 
 
 import naoyaYasudaImg from '../assets/naoya_yasuda.png';
 import saitoImg from '../assets/saito_shinnnosuke.jpeg';
-import hiromatsuImg from '../assets/hiromatsu.png';
 import satoKojiImg from '../assets/sato_koji.png';
 import kannoImg from '../assets/Kanno.png';
 
@@ -195,12 +194,6 @@ export function PeopleContent() {
               </div>
             </div>
           }
-        />
-        <PersonCard
-          img={hiromatsuImg}
-          name="広松 太一"
-          role="開発メンバー / テックリード"
-          description="大手SIerのR&D部門で総合商社向けAI・DXプロジェクトを推進。企画から設計・開発まで担当。"
         />
         <PersonCard
           img={satoKojiImg}
