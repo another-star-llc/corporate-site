@@ -37,6 +37,30 @@ function InfoBlock({ label, children }: { label: string; children: ReactNode }) 
   );
 }
 
+// メンバー紹介の「経験」の表。見出しの幅は、その人のいちばん長い見出しに合わせて渡す
+// （Tailwind が拾えるよう、w-16 などのクラス名をそのまま書く）。
+function ExperienceTable({
+  items,
+  labelWidth = 'w-16',
+}: {
+  items: { label: string; body: string }[];
+  labelWidth?: string;
+}) {
+  return (
+    <div className={`${cardClass} px-4 py-3`}>
+      <div className={`${labelClass} mb-2`}>経験</div>
+      <dl className="space-y-2">
+        {items.map((item) => (
+          <div key={item.label} className="flex gap-3">
+            <dt className={`text-sm leading-7 text-white/90 shrink-0 ${labelWidth}`}>{item.label}</dt>
+            <dd className={subTextClass}>{item.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
 function PersonCard({
   img,
   name,
@@ -159,40 +183,30 @@ export function PeopleContent() {
           role="共同創業者 / 代表取締役CEO 兼 CTO"
           description="AIエージェントの認可と決済を実装し、政策の視点も持つエンジニア。"
           detail={
-            <div className={`${cardClass} px-4 py-3`}>
-              <div className={`${labelClass} mb-2`}>経験</div>
-              <dl className="space-y-2">
-                {[
-                  { label: '認可', body: 'メガバンクでのAIエージェント認可設計（FDE）' },
-                  { label: '決済', body: 'ネット銀行のデビットカード領域の開発、数百万ユーザ規模の性能試験' },
-                  { label: '政策', body: '官公庁系デジタルアナリスト。AIエージェント・エージェント決済をめぐる動向' },
-                  { label: '研究', body: 'AI検索が特定の企業を優遇して推奨するバイアスの定量評価' },
-                ].map((item) => (
-                  <div key={item.label} className="flex gap-3">
-                    <dt className="text-sm leading-7 text-white/90 shrink-0 w-16">{item.label}</dt>
-                    <dd className={subTextClass}>{item.body}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+            <ExperienceTable
+              items={[
+                { label: '認可', body: 'メガバンクでのAIエージェント認可設計（FDE）' },
+                { label: '決済', body: 'ネット銀行のデビットカード領域の開発、数百万ユーザ規模の性能試験' },
+                { label: '政策', body: '官公庁系デジタルアナリスト。AIエージェント・エージェント決済をめぐる動向' },
+                { label: '研究', body: 'AI検索が特定の企業を優遇して推奨するバイアスの定量評価' },
+              ]}
+            />
           }
         />
         <PersonCard
           img={saitoImg}
-          name="齊藤 慎之介"
+          name="齋藤 慎之介"
           role="共同創業者"
-          description="大手SIerにて全社の技術戦略や先端技術を推進。現在はデータ基盤構築やAIを活用した商用アプリ開発に従事。"
+          description="顧客の課題からAIエージェントを作り、受注から商用運用までやり切るエンジニア。"
           detail={
-            <div className="grid grid-cols-2 gap-2">
-              <div className={`${cardClass} px-4 py-3`}>
-                <div className={`${labelClass} mb-1`}>専門</div>
-                <p className={subTextClass}>セキュリティ、AI、データ基盤</p>
-              </div>
-              <div className={`${cardClass} px-4 py-3`}>
-                <div className={`${labelClass} mb-1`}>経験</div>
-                <p className={subTextClass}>AI・データ活用の戦略立案から実装</p>
-              </div>
-            </div>
+            <ExperienceTable
+              labelWidth="w-20"
+              items={[
+                { label: 'マッチング', body: 'ナレッジグラフで曖昧な条件から商品を選ぶ見積エージェント（受注につなげたPoC）' },
+                { label: '商用化', body: '模倣品検知AIの商用化、配置最適化アプリの要件定義から保守運用まで' },
+                { label: 'データ基盤', body: 'Snowflakeでの業務データ整備と、自然言語で分析できる環境' },
+              ]}
+            />
           }
         />
         <PersonCard
