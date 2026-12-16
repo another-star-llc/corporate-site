@@ -181,13 +181,13 @@ export function PeopleContent() {
           img={naoyaYasudaImg}
           name="安田 直也"
           role="共同創業者 / 代表取締役CEO 兼 CTO"
-          description="AIエージェントの認可と決済を実装し、競争政策の視点も持つエンジニア。"
+          description="AIエージェントの認可と決済を実装し、政策の視点も持つエンジニア。"
           detail={
             <ExperienceTable
               items={[
                 { label: '認可', body: 'メガバンクでのAIエージェント認可設計（FDE）' },
                 { label: '決済', body: 'ネット銀行のデビットカード領域の開発、数百万ユーザ規模の性能試験' },
-                { label: '競争政策', body: '公正取引委員会 デジタルアナリスト。AIエージェント・エージェント決済をめぐる動向' },
+                { label: '政策', body: '官公庁系デジタルアナリスト。AIエージェント・エージェント決済をめぐる動向' },
                 { label: '研究', body: 'AI検索が特定の企業を優遇して推奨するバイアスの定量評価' },
               ]}
             />
@@ -213,13 +213,13 @@ export function PeopleContent() {
           img={satoKojiImg}
           name="佐藤 幸治"
           role="開発メンバー / 戦略担当"
-          description="複数の外資系コンサルを経て公正取引委員会のデジタルアナリストを務める。事業戦略・市場展開を担当。"
+          description="複数の外資系コンサルを経て官公庁系デジタルアナリストを務める。事業戦略・市場展開を担当。"
         />
         <PersonCard
           img={kannoImg}
           name="菅野 哲"
           role="アドバイザー"
-          description="公正取引委員会デジタルアナリスト兼GMOコネクト執行役員CTO。第三者レビュー・技術監修・意思決定支援担当。"
+          description="官公庁系デジタルアナリスト兼GMOコネクト執行役員CTO。第三者レビュー・技術監修・意思決定支援担当。"
         />
       </div>
     </ContentShell>
