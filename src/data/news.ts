@@ -48,6 +48,7 @@ export const newsItems: NewsItem[] = [
     date: '2026-12-01',
     title: 'Another Star株式会社に組織変更しました',
     shortTitle: '株式会社に組織変更しました',
+    url: 'https://prtimes.jp/main/html/rd/p/000000004.000180278.html',
   },
   {
     date: '2026-11-12',
