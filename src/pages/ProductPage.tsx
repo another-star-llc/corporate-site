@@ -111,6 +111,63 @@ const fitCases = [
   },
 ];
 
+// よくある質問。見出し（質問）の直後に結論を言い切る形にし、AI概要などに引用されやすくする。
+// 画面の表示と FAQPage の構造化データは、この配列から一緒に作る（中身がずれないように）。
+// 書く内容は llms.txt・investors.txt の製品説明と矛盾させない。
+const faqItems: { question: string; answer: string; links?: { label: string; href: string }[] }[] = [
+  {
+    question: 'A2Aセキュリティとは何ですか？',
+    answer:
+      '企業間でAIエージェント同士が自律的に通信する A2A において、相手のエージェントを信頼してよいかを確かめ、危険なやり取りを止めるためのセキュリティです。Another Star は、相手のエージェントの審査、信頼スコアの付与、通信の仲介と実行時の遮断を一体で扱います。',
+  },
+  {
+    question: 'エージェントストアとは何ですか？',
+    answer:
+      'A2Aエージェントのカタログと、自動審査・認証の基盤です。登録されたエージェントを6段階の自動評価で審査し、0〜100点の信頼スコアを発行します。利用企業は、スコアを確かめたうえで使うエージェントを選べます。',
+  },
+  {
+    question: '仲介エージェントとは何ですか？',
+    answer:
+      '利用企業のエージェントと提供側のエージェントを直接対話させず、間に立って通信を引き受ける中立の仲介者です。マッチング、計画立案、代理実行、異常検知・遮断の4ステップで動き、検査した結果だけを利用企業側に返します。',
+  },
+  {
+    question: '何を検知・遮断できますか？',
+    answer:
+      '間接的プロンプトインジェクション、計画からの逸脱、ハルシネーションの連鎖を、通信の途中で検知してその場で遮断します。脆弱性や異常を検知すると、そのエージェントの信頼スコアを自動で引き下げ、提供側の修正後に再評価して回復させます。',
+  },
+  {
+    question: 'ルールベースの対策と何が違いますか？',
+    answer:
+      'ルールを事前に決めておく従来の防御は、実行時に自ら判断して振る舞いを変えるAIエージェントを止めきれません。Another Star は、特定のプラットフォームに依存しない仲介者として、実際のやり取りを実行時に検査・遮断します。',
+  },
+  {
+    question: '監査や統制には対応していますか？',
+    answer:
+      '3層の Human-in-the-Loop モデルに対応し、監査ログの取得を前提に設計しています。誰が、どのエージェントに、何を依頼し、何が返ったかを記録として残す設計です。',
+  },
+  {
+    question: 'どのように利用できますか？',
+    answer:
+      'コア部分は Apache 2.0 のオープンソースとして GitHub で公開しています。企業での導入や検証のご相談は、contact@another-star.jp までご連絡ください。',
+    // 画面だけに出すリンク（構造化データの回答は文字のままにする）
+    links: [
+      { label: 'GitHub のリポジトリ', href: 'https://github.com/another-star-llc/secure-ai-agent-matching-platform' },
+      { label: 'メールで相談する', href: 'mailto:contact@another-star.jp' },
+    ],
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': 'https://www.another-star.jp/product#faq',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+};
+
 function SectionHeader({
   eyebrow,
   title,
@@ -403,6 +460,46 @@ export function ProductPage() {
                 ))}
               </div>
             </div>
+          </section>
+
+          <section id="faq" className="px-6 py-16 md:px-10 md:py-24">
+            <div className="mx-auto max-w-7xl">
+              <div className="max-w-3xl">
+                <div className="text-[0.72rem] tracking-[0.22em] uppercase text-cyan-300/72">FAQ</div>
+                <h2 className="mt-4 text-3xl font-light tracking-[0.03em] text-white md:text-5xl">よくある質問</h2>
+              </div>
+
+              <div className="mt-8 grid gap-4 lg:grid-cols-2">
+                {faqItems.map((item) => (
+                  <div
+                    key={item.question}
+                    className="rounded-[1.7rem] border border-white/8 bg-white/[0.025] p-6"
+                  >
+                    <h3 className="text-lg font-light tracking-[0.03em] text-white">{item.question}</h3>
+                    <p className="mt-3 text-sm leading-7 text-slate-300/82">{item.answer}</p>
+                    {item.links && (
+                      <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                        {item.links.map((link) => (
+                          <a
+                            key={link.href}
+                            href={link.href}
+                            {...(link.href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}
+                            className="inline-flex items-center gap-1.5 text-cyan-200/90 underline decoration-cyan-300/40 underline-offset-4 transition-colors hover:text-white"
+                          >
+                            {link.label}
+                            {link.href.startsWith('http') && <ExternalLink size={13} />}
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c') }}
+            />
           </section>
 
           <section className="px-6 pb-24 pt-10 md:px-10 md:pb-28">
