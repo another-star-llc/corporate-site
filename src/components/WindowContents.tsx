@@ -197,15 +197,14 @@ export function PeopleContent() {
           img={saitoImg}
           name="齋藤 慎之介"
           role="共同創業者"
-          description="AIエージェントとデータ基盤を、PoCで終わらせず商用まで実装するエンジニア。"
+          description="顧客の課題からAIエージェントを作り、受注から商用運用までやり切るエンジニア。"
           detail={
             <ExperienceTable
-              labelWidth="w-28"
+              labelWidth="w-20"
               items={[
-                { label: 'AIエージェント', body: 'ナレッジグラフを使った商品選定・見積エージェント' },
+                { label: 'マッチング', body: 'ナレッジグラフで曖昧な条件から商品を選ぶ見積エージェント（受注につなげたPoC）' },
                 { label: '商用化', body: '模倣品検知AIの商用化、配置最適化アプリの要件定義から保守運用まで' },
                 { label: 'データ基盤', body: 'Snowflakeでの業務データ整備と、自然言語で分析できる環境' },
-                { label: '資格', body: 'AWS認定 全冠、情報処理安全確保支援士試験 合格、E資格' },
               ]}
             />
           }
