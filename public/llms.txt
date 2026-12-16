@@ -77,7 +77,7 @@ A2Aの仕様変更・企業での採用・セキュリティ情報を、一次�
 ## 会社情報
 
 - **正式名称**: Another Star株式会社（Another Star Inc.）
-- **組織変更**: 2026年12月1日に Another Star合同会社（Another Star LLC）から株式会社へ組織変更
+- **組織変更**: 2026年12月1日に Another Star合同会社（Another Star LLC）から株式会社へ組織変更（発表: https://prtimes.jp/main/html/rd/p/000000004.000180278.html ）
 - **設立**: 2025年7月14日
 - **所在地**: 〒107-0062 東京都港区南青山3丁目1番36号 青山丸竹ビル6F
 - **代表**: 安田 直也（代表取締役CEO 兼 CTO）
