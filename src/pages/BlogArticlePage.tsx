@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { ArrowRight, Check, ExternalLink } from 'lucide-react';
 import { BlogShell, Breadcrumbs } from '../components/BlogShell';
-import { ArticleCTA, AdjacentArticles, ShareButtons, TableOfContents, type RelatedLink } from '../components/ArticleSections';
+import { ArticleCTA, AdjacentArticles, AuthorName, ShareButtons, TableOfContents, type RelatedLink } from '../components/ArticleSections';
 import { getArticleAuthor, getBlogArticle, type BlogArticle } from '../data/blogArticles';
 
 export interface BlogArticlePageProps {
@@ -55,7 +55,7 @@ function Article({ article, prev, next }: { article: BlogArticle } & Pick<BlogAr
                   <span aria-hidden="true">•</span>
                   <span>読了 {article.readingTime}</span>
                   <span aria-hidden="true">•</span>
-                  <span>{getArticleAuthor(article)}</span>
+                  <AuthorName name={getArticleAuthor(article)} />
                 </div>
                 <ShareButtons slug={article.slug} title={article.title} compact />
               </div>

@@ -1,6 +1,7 @@
 import { createContext, useContext, type ReactNode } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { featuredNews, formatNewsDate, newsItems, newsKey, newsLinkProps } from '../data/news';
+import { authorProfiles } from '../data/authors';
 
 import naoyaYasudaImg from '../assets/naoya_yasuda.png';
 import saitoImg from '../assets/saito_shinnnosuke.jpeg';
@@ -62,12 +63,15 @@ function ExperienceTable({
 }
 
 function PersonCard({
+  id,
   img,
   name,
   role,
   description,
   detail,
 }: {
+  /** ブログの著者名からリンクするためのアンカー */
+  id?: string;
   img: string;
   name: string;
   role: string;
@@ -75,7 +79,7 @@ function PersonCard({
   detail?: ReactNode;
 }) {
   return (
-    <div className="py-6 border-b border-white/10 last:border-0 last:pb-0 first:pt-0">
+    <div id={id} className="scroll-mt-24 py-6 border-b border-white/10 last:border-0 last:pb-0 first:pt-0">
       <div className="flex items-start gap-4">
         <img
           src={img}
@@ -178,10 +182,11 @@ export function PeopleContent() {
       <ContentHeading>メンバー紹介</ContentHeading>
       <div>
         <PersonCard
+          id={authorProfiles.yasuda.anchor}
           img={naoyaYasudaImg}
-          name="安田 直也"
+          name={authorProfiles.yasuda.name}
           role="共同創業者 / 代表取締役CEO 兼 CTO"
-          description="AIエージェントの認可と決済を実装し、政策の視点も持つエンジニア。"
+          description={authorProfiles.yasuda.description}
           detail={
             <ExperienceTable
               items={[
@@ -194,10 +199,11 @@ export function PeopleContent() {
           }
         />
         <PersonCard
+          id={authorProfiles.saito.anchor}
           img={saitoImg}
-          name="齋藤 慎之介"
+          name={authorProfiles.saito.name}
           role="共同創業者"
-          description="顧客の課題からAIエージェントを作り、受注から商用運用までやり切るエンジニア。"
+          description={authorProfiles.saito.description}
           detail={
             <ExperienceTable
               labelWidth="w-20"
