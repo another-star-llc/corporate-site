@@ -509,6 +509,24 @@ body,
   .architecture-branches { gap: 1rem; padding: 0.65rem; }
 }
 
+/* ブログも PRODUCT と同じく、本文を下からやんわり浮かび上がらせて表示する（0.7秒・22px）。
+   記事ページはクライアントで動かさないため、motion ではなく CSS で付ける。
+   終わりは transform: none にして、本文内の固定配置などに影響を残さない。 */
+@keyframes blog-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.blog-site #main-content {
+  animation: blog-page-enter 0.7s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .blog-site *,
   .blog-site *::before,
