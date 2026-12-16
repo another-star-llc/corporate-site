@@ -96,6 +96,26 @@ const solutionCapabilities = [
   },
 ];
 
+// エージェント決済の保護（開発中）。内容は 2026-12-15 の戦略整理にそろえる。
+// 提供中と読める書き方はしない。実証先・価格・金融機関名など社外に出さない情報は書かない。
+const paymentPillars = [
+  {
+    title: '審査',
+    lead: '取引の前に、相手の身元と権限を確かめる（KYA）',
+    body: '契約先の正規のエージェントか、どこまでの権限を持つかを確かめたうえで、審査パイプラインで安全性と、記載どおりに動くかを評価し、信頼スコアで取引してよい相手かを判断します。',
+  },
+  {
+    title: '照合',
+    lead: '社内で認められた範囲の支払いかを、支払いの直前に確かめる',
+    body: '取引ごとに承認した計画（相手・品目・上限・期限）と、見積から請求までの書類を照合し、振込先のすり替え、条件の書き換え、水増し、二重払いを支払いの前に止めます。',
+  },
+  {
+    title: '証跡',
+    lead: '何を確かめ、なぜ通したかを、後から監査できる形で残す',
+    body: '承認・照合・判定の記録を改ざんを検出できる形で残し、監査に出せる形で書き出します。取引中に起きた問題は相手の信頼スコアに返します。',
+  },
+];
+
 const fitCases = [
   {
     title: '利用企業 / 業務部門',
@@ -144,6 +164,11 @@ const faqItems: { question: string; answer: string; links?: { label: string; hre
     question: '監査や統制には対応していますか？',
     answer:
       '3層の Human-in-the-Loop モデルに対応し、監査ログの取得を前提に設計しています。誰が、どのエージェントに、何を依頼し、何が返ったかを記録として残す設計です。',
+  },
+  {
+    question: 'エージェント同士の決済にも対応していますか？',
+    answer:
+      '開発中です。AIエージェント同士の企業間取引の間に立ち、相手のエージェントの身元と権限の確認（KYA）を含む審査、承認した計画と見積から請求までの書類の照合、改ざんを検出できる証跡によって、振込先のすり替えや条件の書き換えなどを支払いの前に止める機能を開発しています。Another Star はお金を預からず、支払いは決済事業者が行います。',
   },
   {
     question: 'どのように利用できますか？',
@@ -230,11 +255,11 @@ export function ProductPage() {
                   <span className="block sm:whitespace-nowrap">信頼レイヤーを挿し込む。</span>
                 </h1>
                 <p className="mt-7 max-w-3xl text-lg leading-8 text-slate-100/92">
-                  AIエージェント間通信のための信頼基盤。
+                  AIエージェント間の通信と取引のための信頼基盤。
                 </p>
                 <p className="mt-4 max-w-4xl text-base leading-8 break-words text-slate-300/88 md:text-lg">
                   提供企業の登録エージェントの審査、信頼スコア、仲介実行、異常検知を一体で扱うことで、
-                  A2A 通信をそのまま本番運用へ持ち込める状態に近づけます。
+                  A2A 通信をそのまま本番運用へ持ち込める状態に近づけます。さらに、エージェントによる支払いの保護まで広げていきます（開発中）。
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <a
@@ -436,6 +461,40 @@ export function ProductPage() {
                   </div>
                 ))}
               </div>
+            </div>
+          </section>
+
+          <section id="payments" className="px-6 py-16 md:px-10 md:py-24">
+            <div className="mx-auto max-w-7xl">
+              <div className="flex flex-wrap items-center gap-3">
+                <div className={sectionTitleClass}>Agent Payments</div>
+                <span className="rounded-full border border-amber-300/30 bg-amber-300/10 px-3 py-1 text-[0.68rem] tracking-[0.14em] text-amber-200">
+                  開発中
+                </span>
+              </div>
+              <h2 className={sectionHeadingClass}>
+                AIエージェント同士の企業間取引の間に立ち、審査・照合・証跡で支払いまで守る。
+              </h2>
+              <p className={sectionBodyClass}>
+                身元も権限も正しいのに、中身がおかしい取引があります。振込先のすり替え、注文請書での条件の書き換え、乗っ取られた取引先からの請求。相手の身元と権限を確かめるだけ（KYA）では、こうした取引は止められません。Another Star は KYA に加えて、取引の中身を支払いの前に照合する機能を開発しています。
+              </p>
+
+              <div className="mt-10 grid gap-4 lg:grid-cols-3">
+                {paymentPillars.map((pillar) => (
+                  <div
+                    key={pillar.title}
+                    className="rounded-[1.7rem] border border-white/8 bg-[linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.015))] p-6"
+                  >
+                    <div className="text-[0.72rem] tracking-[0.24em] uppercase text-cyan-300/70">{pillar.title}</div>
+                    <h3 className="mt-4 text-lg font-light tracking-[0.03em] text-white">{pillar.lead}</h3>
+                    <p className="mt-3 text-sm leading-7 text-slate-300/78">{pillar.body}</p>
+                  </div>
+                ))}
+              </div>
+
+              <p className="mt-8 text-sm leading-7 text-slate-400">
+                Another Star はお金を預からず、送金もしません。支払いそのものは決済事業者が行い、当社は「払ってよいか」を判定します。
+              </p>
             </div>
           </section>
 
