@@ -96,6 +96,26 @@ const solutionCapabilities = [
   },
 ];
 
+// エージェント決済の保護（開発中）。ブログ「エージェント間決済とAnother Starの構想」と内容をそろえる。
+// 提供中と読める書き方はしない。
+const paymentPillars = [
+  {
+    title: '審査',
+    lead: '支払う前に、相手のエージェントを確かめる',
+    body: '信頼スコアをもとに、取引してよい相手かを判断します。',
+  },
+  {
+    title: '照合',
+    lead: '支払ったことと、納品されたことを分けて確かめる',
+    body: '注文・予算・支払先・成果物を一件ずつ突き合わせ、金額の変更、二重払い、予算の超過を止めます。',
+  },
+  {
+    title: '証跡',
+    lead: '誰が承認し、何を発注し、どこへ払ったかを残す',
+    body: '取消や返金も元の注文とつなぎ、取引を後から追えるようにします。',
+  },
+];
+
 const fitCases = [
   {
     title: '利用企業 / 業務部門',
@@ -144,6 +164,11 @@ const faqItems: { question: string; answer: string; links?: { label: string; hre
     question: '監査や統制には対応していますか？',
     answer:
       '3層の Human-in-the-Loop モデルに対応し、監査ログの取得を前提に設計しています。誰が、どのエージェントに、何を依頼し、何が返ったかを記録として残す設計です。',
+  },
+  {
+    question: 'エージェント同士の決済にも対応していますか？',
+    answer:
+      '開発中です。Another Star が企業間取引の間に立ち、相手のエージェントの審査、注文・予算・支払先・成果物の照合、承認から返金までの証跡によって、エージェントによる支払いを守る機能を開発しています。代金の処理そのものには、既存の決済サービスを使います。',
   },
   {
     question: 'どのように利用できますか？',
@@ -230,11 +255,11 @@ export function ProductPage() {
                   <span className="block sm:whitespace-nowrap">信頼レイヤーを挿し込む。</span>
                 </h1>
                 <p className="mt-7 max-w-3xl text-lg leading-8 text-slate-100/92">
-                  AIエージェント間通信のための信頼基盤。
+                  AIエージェント間の通信と取引のための信頼基盤。
                 </p>
                 <p className="mt-4 max-w-4xl text-base leading-8 break-words text-slate-300/88 md:text-lg">
                   提供企業の登録エージェントの審査、信頼スコア、仲介実行、異常検知を一体で扱うことで、
-                  A2A 通信をそのまま本番運用へ持ち込める状態に近づけます。
+                  A2A 通信をそのまま本番運用へ持ち込める状態に近づけます。さらに、エージェントによる支払いの保護まで広げていきます（開発中）。
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <a
@@ -436,6 +461,45 @@ export function ProductPage() {
                   </div>
                 ))}
               </div>
+            </div>
+          </section>
+
+          <section id="payments" className="px-6 py-16 md:px-10 md:py-24">
+            <div className="mx-auto max-w-7xl">
+              <div className="flex flex-wrap items-center gap-3">
+                <div className={sectionTitleClass}>Agent Payments</div>
+                <span className="rounded-full border border-amber-300/30 bg-amber-300/10 px-3 py-1 text-[0.68rem] tracking-[0.14em] text-amber-200">
+                  開発中
+                </span>
+              </div>
+              <h2 className={sectionHeadingClass}>取引の間に立ち、支払いまで守る。</h2>
+              <p className={sectionBodyClass}>
+                AIエージェントが企業の代わりに発注し、代金を払う時代が来ています。Another Star は企業間取引の間に立ち、相手の審査、注文と支払いの照合、承認から返金までの証跡で、エージェントによる支払いを守る機能を開発しています。
+              </p>
+
+              <div className="mt-10 grid gap-4 lg:grid-cols-3">
+                {paymentPillars.map((pillar) => (
+                  <div
+                    key={pillar.title}
+                    className="rounded-[1.7rem] border border-white/8 bg-[linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.015))] p-6"
+                  >
+                    <div className="text-[0.72rem] tracking-[0.24em] uppercase text-cyan-300/70">{pillar.title}</div>
+                    <h3 className="mt-4 text-lg font-light tracking-[0.03em] text-white">{pillar.lead}</h3>
+                    <p className="mt-3 text-sm leading-7 text-slate-300/78">{pillar.body}</p>
+                  </div>
+                ))}
+              </div>
+
+              <p className="mt-8 text-sm leading-7 text-slate-400">
+                代金の処理そのものには、既存の決済サービスを使います。構想の詳細は
+                <a
+                  href="/blog/a2a-agent-payments-adoption/"
+                  className="mx-1 text-cyan-200/90 underline decoration-cyan-300/40 underline-offset-4 transition-colors hover:text-white"
+                >
+                  「エージェント間決済とAnother Starの構想」
+                </a>
+                をご覧ください。
+              </p>
             </div>
           </section>
 
