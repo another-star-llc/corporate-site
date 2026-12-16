@@ -75,7 +75,6 @@ export function MainInterface() {
 
   const menuItems = [
     { id: 'about', label: 'ABOUT' },
-    { id: 'systems', label: 'SYSTEMS' },
     { id: 'people', label: 'MEMBERS' },
     { id: 'contact', label: 'CONTACT' },
     { id: 'mission', label: 'MISSION' },
@@ -85,7 +84,6 @@ export function MainInterface() {
     about: 'right',
     people: 'right',
     contact: 'right',
-    systems: 'left',
     mission: 'left',
   };
 

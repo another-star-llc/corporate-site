@@ -9,6 +9,21 @@
       "permanent": true
     },
     {
+      "source": "/systems",
+      "destination": "/product",
+      "permanent": true
+    },
+    {
+      "source": "/systems/",
+      "destination": "/product",
+      "permanent": true
+    },
+    {
+      "source": "/systems/index.html",
+      "destination": "/product",
+      "permanent": true
+    },
+    {
       "source": "/llm.txt",
       "destination": "/llms.txt",
       "permanent": true
@@ -19,7 +34,7 @@
       "permanent": true
     },
     {
-      "source": "/:page(about|mission|members|systems|contact|news)/",
+      "source": "/:page(about|mission|members|contact|news)/",
       "destination": "/:page",
       "permanent": true
     },
@@ -29,7 +44,7 @@
       "permanent": true
     },
     {
-      "source": "/:page(product|about|mission|members|systems|contact|news)/index.html",
+      "source": "/:page(product|about|mission|members|contact|news)/index.html",
       "destination": "/:page",
       "permanent": true
     },
@@ -56,7 +71,7 @@
   ],
   "rewrites": [
     { "source": "/product", "destination": "/product/index.html" },
-    { "source": "/:page(about|mission|members|systems|contact|news)", "destination": "/:page/index.html" }
+    { "source": "/:page(about|mission|members|contact|news)", "destination": "/:page/index.html" }
   ],
   "headers": [
     {

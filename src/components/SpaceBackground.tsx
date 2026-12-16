@@ -58,16 +58,6 @@ const planets: Planet[] = [
     rotationSpeed: 0.005,
   },
   {
-    id: 'systems',
-    name: 'SYSTEMS',
-    color: 0xfb923c,
-    emissive: 0xf97316,
-    position: [100, 520, -70],
-    size: 48,
-    orbitSpeed: 0.00045,
-    rotationSpeed: 0.008,
-  },
-  {
     id: 'contact',
     name: 'CONTACT',
     color: 0xec4899,
@@ -299,7 +289,6 @@ export function SpaceBackground({
       about: { base: [30, 80, 160], secondary: [80, 160, 255], style: 'marble' },        // 青い大理石風
       mission: { base: [100, 40, 140], secondary: [180, 100, 240], style: 'gas' },        // 紫のガス惑星（木星風）
       people: { base: [20, 100, 60], secondary: [90, 220, 170], style: 'rocky' },         // 緑の岩石惑星
-      systems: { base: [160, 80, 20], secondary: [255, 160, 60], style: 'lava' },         // オレンジの溶岩惑星
       contact: { base: [140, 40, 80], secondary: [240, 100, 160], style: 'striped' },     // ピンクの縞模様
     };
 

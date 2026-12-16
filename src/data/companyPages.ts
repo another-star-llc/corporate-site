@@ -47,15 +47,6 @@ export const companyPages: CompanyPage[] = [
     schemaType: 'AboutPage',
   },
   {
-    slug: 'systems',
-    windowId: 'systems',
-    label: 'SYSTEMS',
-    title: 'システム・技術紹介｜Another Star株式会社',
-    description:
-      'AIエージェント間セキュアマッチング・連携基盤、Browser Agent Detector、AI Bias Watcher など、Another Starが開発するシステムと技術を紹介します。',
-    schemaType: 'WebPage',
-  },
-  {
     slug: 'contact',
     windowId: 'contact',
     label: 'CONTACT',
