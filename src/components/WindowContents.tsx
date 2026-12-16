@@ -250,73 +250,6 @@ export function PeopleContent() {
   );
 }
 
-export function SystemsContent() {
-  return (
-    <ContentShell>
-      <ContentHeading>システム・技術紹介</ContentHeading>
-
-      {/* 受賞バッジ */}
-      <div className="mb-6 border-b border-white/10 pb-6">
-        <div className={`mb-3 flex flex-wrap items-center gap-x-3 gap-y-1`}>
-          <div className={labelClass}>
-            GENIAC-PRIZE 領域3
-          </div>
-          <div className="text-sm tracking-[0.08em] text-slate-300/78">
-            みらいビジョン賞 受賞
-          </div>
-        </div>
-        <div className="text-white font-light text-lg mb-3">AIエージェント間セキュアマッチング・連携基盤</div>
-        <p className={subTextClass}>
-          外部AIエージェントの真正性とセキュリティを多段階で評価しスコア化するエージェントストアと、仲介エージェントを組み合わせた国産OSSプラットフォーム。計画逸脱や不正を検知した場合は即座にブロックし、自己改善ループにより安全性を継続向上させます。
-        </p>
-      </div>
-
-      <div className="space-y-4">
-        {/* Browser Agent Detector */}
-        <div className="border-b border-white/10 pb-5">
-          <div className="text-white font-light text-lg mb-1.5">Browser Agent Detector</div>
-          <div className="text-slate-300/68 text-xs tracking-[0.12em] mb-3">機械学習モデルによるブラウザ操作検知システム</div>
-          <p className={`${subTextClass} mb-4`}>
-            会員制サイトを対象に「会員のペルソナからの逸脱度」「操作ログやブラウザ属性」による多段検知システム
-          </p>
-          <div className="flex flex-wrap gap-1.5 mb-3">
-            {['Comet', 'ChatGPT Atlas', 'Playwright MCP', 'Gemini Computer Use'].map((tag) => (
-              <span
-                key={tag}
-                className="px-2.5 py-1 rounded-sm border border-white/12 bg-white/[0.03] text-slate-200/86 text-xs tracking-wide"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-          <div className={labelClass}>提供形態 - API提供サービス</div>
-        </div>
-
-        {/* AI Bias Watcher */}
-        <div>
-          <div className="text-white font-light text-lg mb-1.5">AI Bias Watcher</div>
-          <div className="text-slate-300/68 text-xs tracking-[0.12em] mb-3">AI検索サービスの企業バイアス検知</div>
-          <p className={`${subTextClass} mb-4`}>
-            PerplexityなどのAI検索サービスに企業評価クエリを定期送信し、回答の偏りを時系列で可視化する監視ダッシュボード。
-          </p>
-          <div className="grid grid-cols-2 gap-1.5">
-            {[
-              '定期クエリと自動収集',
-              '指標別バイアストラッキング',
-              '時系列ダッシュボード解析',
-              'SNS投稿&レポート生成',
-            ].map((item) => (
-              <div key={item} className={`${cardClass} px-3 py-2.5 text-slate-200/80 text-xs leading-5`}>
-                {item}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </ContentShell>
-  );
-}
-
 export function ContactContent() {
   return (
     <ContentShell>
@@ -426,7 +359,6 @@ export function getWindowContent(id: string): ReactNode {
     about: <AboutContent />,
     mission: <MissionContent />,
     people: <PeopleContent />,
-    systems: <SystemsContent />,
     contact: <ContactContent />,
     news: <NewsContent />,
   };

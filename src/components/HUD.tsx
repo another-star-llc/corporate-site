@@ -17,9 +17,7 @@ const logMessages = [
   { type: 'member', color: 'indigo', text: 'MEMBERS: Koji Sato - Documentation Specialist' },
   { type: 'member', color: 'violet', text: 'ADVISOR: Satoru Kanno - Cryptography & Standards' },
   // プロジェクト・案件
-  { type: 'project', color: 'orange', text: 'PROJECT: Browser Agent Detector - AI Agent Detection' },
   { type: 'project', color: 'rose', text: 'PROJECT: A2A Mediation Agent - Agent Mediation' },
-  { type: 'project', color: 'amber', text: 'PROJECT: AI Bias Watcher - Bias Monitoring' },
   // 実績・ニュース
   { type: 'news', color: 'yellow', text: 'AWARD: GENIAC-PRIZE みらいビジョン賞（特別賞）受賞' },
   { type: 'news', color: 'amber', text: 'AWARD: 領域03 生成AI安全性 - NEDO懸賞金活用型プログラム' },

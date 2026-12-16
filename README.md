@@ -7,7 +7,7 @@ https://www.another-star.jp/ のソースです。コーポレートサイト（
 | パス | 内容 | 技術 |
 |---|---|---|
 | `/` | ホーム（3D背景とメニュー。ABOUT などはモーダルで表示） | Vite + React、three.js |
-| `/about` `/mission` `/members` `/systems` `/contact` | モーダルと同じ内容を単独ページとして公開したもの | 同上（prerender で静的HTML化） |
+| `/about` `/mission` `/members` `/contact` `/news` | モーダルと同じ内容を単独ページとして公開したもの | 同上（prerender で静的HTML化） |
 | `/product` | 製品紹介 | 同上 |
 | `/blog/` | A2A Insights（記事一覧・記事ページ・RSS・サイトマップ） | Astro（`blog/`） |
 | `/llms.txt` `/investors.txt` | AIエージェント・読者向けの要約と、投資家向けの情報 | テキスト（`public/`） |

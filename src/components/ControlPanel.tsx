@@ -39,12 +39,6 @@ const planetInfo: Record<string, {
     status: 'ACCESSIBLE',
     description: 'メンバー紹介'
   },
-  systems: { 
-    distance: '16.7 AU', 
-    type: 'VOLCANIC', 
-    status: 'ACCESSIBLE',
-    description: 'システム・技術'
-  },
   contact: { 
     distance: '14.1 AU', 
     type: 'RINGED', 
