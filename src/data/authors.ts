@@ -21,14 +21,14 @@ export const authorProfiles = {
     name: '安田 直也',
     anchor: 'yasuda',
     jobTitle: '代表取締役CEO 兼 CTO',
-    description: 'AIエージェントの認可と決済を実装し、政策の視点も持つエンジニア。',
+    description: 'AIエージェントの認可と決済を実装し、政策の視点も持つエンジニア',
     worksForCompany: true,
   },
   saito: {
     name: '齋藤 慎之介',
     anchor: 'saito',
     jobTitle: '共同創業者',
-    description: '顧客の課題からAIエージェントを作り、受注から商用運用までやり切るエンジニア。',
+    description: '顧客の課題からAIエージェントを作り、受注から商用運用までやり切るエンジニア',
     worksForCompany: false,
   },
 } satisfies Record<string, AuthorProfile>;
