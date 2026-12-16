@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { ContentHeadingLevelContext, getWindowContent } from '../components/WindowContents';
 import { companyPages, type CompanyPage as CompanyPageData } from '../data/companyPages';
@@ -7,6 +8,19 @@ const navLinkClass = 'text-xs tracking-[0.15em] uppercase transition-colors dura
 // トップのモーダルと同じ本文を、URL を持つ単独ページとして表示する。
 // 本文は WindowContents.tsx が正本で、ここは枠とナビだけを持つ。
 export function CompanyPage({ page }: { page: CompanyPageData }) {
+  // ブログの著者名から /members#yasuda のように来たとき、その人の経歴まで送る。
+  // 本文をクライアントで描く場合は、ブラウザが # を見る時点で要素がまだないため、描画後に合わせ直す。
+  // 再読み込みでブラウザが戻したスクロール位置は上書きしない（まだ一番上にいるときだけ送る）。
+  useEffect(() => {
+    if (!window.location.hash || window.scrollY > 0) return;
+    try {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      document.getElementById(id)?.scrollIntoView();
+    } catch {
+      // 壊れた # （%E3 など）は無視する。例外で画面が真っ白にならないように
+    }
+  }, []);
+
   return (
     <div className="min-h-[100svh] bg-[#020611] text-white">
       <div className="fixed inset-0 pointer-events-none">

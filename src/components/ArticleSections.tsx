@@ -1,4 +1,5 @@
 import { ArrowLeft, ArrowRight, ShieldCheck } from 'lucide-react';
+import { authorHref } from '../data/authors';
 
 export interface RelatedLink {
   href: string;
@@ -137,5 +138,19 @@ export function TableOfContents({
         </li>
       ))}
     </ol>
+  );
+}
+
+/** 記事の著者名。メンバー紹介に載っている人は、その経歴へリンクする */
+export function AuthorName({ name }: { name: string }) {
+  const href = authorHref(name);
+  if (!href) return <span>{name}</span>;
+  return (
+    <a
+      href={href}
+      className="underline decoration-slate-500/60 underline-offset-4 transition-colors hover:text-white hover:decoration-white/60"
+    >
+      {name}
+    </a>
   );
 }

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { BlogShell, Breadcrumbs } from '../components/BlogShell';
-import { ArticleCTA, AdjacentArticles, ShareButtons, TableOfContents, type RelatedLink } from '../components/ArticleSections';
+import { ArticleCTA, AdjacentArticles, AuthorName, ShareButtons, TableOfContents, type RelatedLink } from '../components/ArticleSections';
 
 export interface BlogPostPageProps {
   slug: string;
@@ -69,7 +69,7 @@ export function BlogPostPage({
                   <span aria-hidden="true">•</span>
                   <span>読了 {readingTime}</span>
                   <span aria-hidden="true">•</span>
-                  <span>{author}</span>
+                  <AuthorName name={author} />
                 </div>
                 <ShareButtons slug={slug} title={title} compact />
               </div>
