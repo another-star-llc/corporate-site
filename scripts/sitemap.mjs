@@ -48,6 +48,7 @@ const pages = [
       'src/pages/CompanyPage.tsx',
       'src/components/WindowContents.tsx',
       'src/data/companyPages.ts',
+      'src/data/authors.ts',
       'src/assets',
       'src/index.css',
     ],

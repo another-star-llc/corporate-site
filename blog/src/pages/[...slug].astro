@@ -64,6 +64,7 @@ const jsonLd = post ? [
   author: authorJsonLd(postAuthor),
   publisher: {
     '@type': 'Organization',
+    '@id': 'https://www.another-star.jp/#organization',
     name: 'Another Star株式会社',
     url: 'https://www.another-star.jp/',
   },
@@ -90,7 +91,7 @@ const jsonLd = post ? [
     dateModified: article.updatedAt,
     inLanguage: 'ja',
     author: authorJsonLd(getArticleAuthor(article)),
-    publisher: { '@type': 'Organization', name: 'Another Star株式会社' },
+    publisher: { '@type': 'Organization', '@id': 'https://www.another-star.jp/#organization', name: 'Another Star株式会社' },
     mainEntityOfPage: `https://www.another-star.jp/blog/${article.slug}/`,
     isPartOf: { '@type': 'Blog', name: 'A2A Insights' },
   },
