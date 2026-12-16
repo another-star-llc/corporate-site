@@ -114,11 +114,11 @@ const fitCases = [
 // よくある質問。見出し（質問）の直後に結論を言い切る形にし、AI概要などに引用されやすくする。
 // 画面の表示と FAQPage の構造化データは、この配列から一緒に作る（中身がずれないように）。
 // 書く内容は llms.txt・investors.txt の製品説明と矛盾させない。
-const faqItems = [
+const faqItems: { question: string; answer: string; links?: { label: string; href: string }[] }[] = [
   {
     question: 'A2Aセキュリティとは何ですか？',
     answer:
-      '企業間で自律的に通信しあうAIエージェント（A2A）が、相手を信頼してよいかを確かめ、危険なやり取りを止めるための仕組みです。Another Star は、相手のエージェントの審査、信頼スコアの付与、通信の仲介と実行時の遮断を一体で扱います。',
+      '企業間でAIエージェント同士が自律的に通信する A2A において、相手のエージェントを信頼してよいかを確かめ、危険なやり取りを止めるためのセキュリティです。Another Star は、相手のエージェントの審査、信頼スコアの付与、通信の仲介と実行時の遮断を一体で扱います。',
   },
   {
     question: 'エージェントストアとは何ですか？',
@@ -131,24 +131,29 @@ const faqItems = [
       '利用企業のエージェントと提供側のエージェントを直接対話させず、間に立って通信を引き受ける中立の仲介者です。マッチング、計画立案、代理実行、異常検知・遮断の4ステップで動き、検査した結果だけを利用企業側に返します。',
   },
   {
-    question: '何を防げますか？',
+    question: '何を検知・遮断できますか？',
     answer:
-      '間接的プロンプトインジェクション、計画からの逸脱、ハルシネーションの連鎖を、通信の途中で検知してその場で遮断します。問題を検知したエージェントは信頼スコアを自動で引き下げ、提供側の修正後に再評価して回復させます。',
+      '間接的プロンプトインジェクション、計画からの逸脱、ハルシネーションの連鎖を、通信の途中で検知してその場で遮断します。脆弱性や異常を検知すると、そのエージェントの信頼スコアを自動で引き下げ、提供側の修正後に再評価して回復させます。',
   },
   {
-    question: '既存のセキュリティ対策と何が違いますか？',
+    question: 'ルールベースの対策と何が違いますか？',
     answer:
       'ルールを事前に決めておく従来の防御は、実行時に自ら判断して振る舞いを変えるAIエージェントを止めきれません。Another Star は、特定のプラットフォームに依存しない仲介者として、実際のやり取りを実行時に検査・遮断します。',
   },
   {
     question: '監査や統制には対応していますか？',
     answer:
-      '3層の Human-in-the-Loop モデルに対応し、監査ログの取得を前提に設計しています。どのエージェントが、何を、なぜ実行したかを後から追えるようにしています。',
+      '3層の Human-in-the-Loop モデルに対応し、監査ログの取得を前提に設計しています。誰が、どのエージェントに、何を依頼し、何が返ったかを記録として残す設計です。',
   },
   {
     question: 'どのように利用できますか？',
     answer:
       'コア部分は Apache 2.0 のオープンソースとして GitHub で公開しています。企業での導入や検証のご相談は、contact@another-star.jp までご連絡ください。',
+    // 画面だけに出すリンク（構造化データの回答は文字のままにする）
+    links: [
+      { label: 'GitHub のリポジトリ', href: 'https://github.com/another-star-llc/secure-ai-agent-matching-platform' },
+      { label: 'メールで相談する', href: 'mailto:contact@another-star.jp' },
+    ],
   },
 ];
 
@@ -472,6 +477,21 @@ export function ProductPage() {
                   >
                     <h3 className="text-lg font-light tracking-[0.03em] text-white">{item.question}</h3>
                     <p className="mt-3 text-sm leading-7 text-slate-300/82">{item.answer}</p>
+                    {item.links && (
+                      <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                        {item.links.map((link) => (
+                          <a
+                            key={link.href}
+                            href={link.href}
+                            {...(link.href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}
+                            className="inline-flex items-center gap-1.5 text-cyan-200/90 underline decoration-cyan-300/40 underline-offset-4 transition-colors hover:text-white"
+                          >
+                            {link.label}
+                            {link.href.startsWith('http') && <ExternalLink size={13} />}
+                          </a>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>
