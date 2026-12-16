@@ -15,7 +15,7 @@ const logMessages = [
   { type: 'member', color: 'purple', text: 'MEMBERS: Naoya Yasuda - CEO & CTO / Software Engineer' },
   { type: 'member', color: 'pink', text: 'MEMBERS: Shinnosuke Saito - Co-Founder' },
   { type: 'member', color: 'indigo', text: 'MEMBERS: Koji Sato - Documentation Specialist' },
-  { type: 'member', color: 'violet', text: 'ADVISOR: Satoshi Kanno - Risk & Strategy' },
+  { type: 'member', color: 'violet', text: 'ADVISOR: Satoru Kanno - Cryptography & Standards' },
   // プロジェクト・案件
   { type: 'project', color: 'orange', text: 'PROJECT: Browser Agent Detector - AI Agent Detection' },
   { type: 'project', color: 'rose', text: 'PROJECT: A2A Mediation Agent - Agent Mediation' },

@@ -231,7 +231,19 @@ export function PeopleContent() {
           img={kannoImg}
           name="菅野 哲"
           role="アドバイザー"
-          description="官公庁系デジタルアナリスト兼GMOコネクト執行役員CTO。第三者レビュー・技術監修・意思決定支援担当。"
+          description="暗号と認証の国際標準化に携わってきたエンジニア。GMOコネクト 執行役員CTO。"
+          detail={
+            <ExperienceTable
+              labelWidth="w-24"
+              items={[
+                { label: '標準化', body: 'Camellia を TLS・IPsec で使うための IETF RFC 4本の共著' },
+                { label: '認証・ID', body: 'OpenID Foundation Japan 理事、MIT Kerberos Consortium ボードメンバー（いずれも過去）' },
+                { label: '耐量子暗号', body: '耐量子暗号（PQC）への移行についての講演と、官公庁・金融機関サイトの実測調査' },
+                { label: '政策', body: '官公庁系チーフテクノロジスト' },
+                { label: '当社での役割', body: '第三者レビュー・技術監修・意思決定支援' },
+              ]}
+            />
+          }
         />
       </div>
     </ContentShell>
