@@ -212,8 +212,20 @@ export function PeopleContent() {
         <PersonCard
           img={satoKojiImg}
           name="佐藤 幸治"
-          role="開発メンバー / 戦略担当"
-          description="複数の外資系コンサルを経て官公庁系デジタルアナリストを務める。事業戦略・市場展開を担当。"
+          role="PM / 事業開発"
+          description="起業2回。オンチェーン決済を事業にし、金融規制への対応も経験したPM。"
+          detail={
+            <ExperienceTable
+              labelWidth="w-20"
+              items={[
+                { label: '決済', body: 'ステーブルコインの発行と、ガス代を事業者が負担するセルフカストディウォレット' },
+                { label: '規制', body: '金融ライセンスの届出、資金決済法の改正への対応' },
+                { label: '基盤', body: 'ノードプロバイダーサービスのPM（リリースまで）' },
+                { label: '金融機関', body: 'クレジットカード会社・メガバンクの大規模更改' },
+                { label: '戦略・政策', body: '複数の外資系コンサル、官公庁系デジタルアナリスト' },
+              ]}
+            />
+          }
         />
         <PersonCard
           img={kannoImg}
