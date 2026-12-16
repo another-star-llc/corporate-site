@@ -219,7 +219,7 @@ export function PeopleContent() {
           img={satoKojiImg}
           name="佐藤 幸治"
           role="PM / 事業開発"
-          description="起業2回。オンチェーン決済を事業にし、金融規制への対応も経験したPM。"
+          description="起業2回。オンチェーン決済を事業にし、金融規制への対応も経験したPM"
           detail={
             <ExperienceTable
               labelWidth="w-20"
@@ -237,7 +237,7 @@ export function PeopleContent() {
           img={kannoImg}
           name="菅野 哲"
           role="アドバイザー"
-          description="暗号と認証の国際標準化に携わってきたエンジニア。GMOコネクト 執行役員CTO。"
+          description="GMOコネクト 執行役員CTO。暗号と認証の国際標準化に携わってきたエンジニア"
           detail={
             <ExperienceTable
               labelWidth="w-24"
