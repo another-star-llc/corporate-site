@@ -10,7 +10,7 @@ heroImage: "/blog/a2a-insights-launch-eyecatch.webp"
 heroAlt: "ネットワーク上のAIエージェントを観測する青く発光した装置"
 ---
 
-Another Star合同会社は、AIエージェント間連携プロトコル **A2A（Agent2Agent）** の動向を日本語で定点観測するブログ「A2A Insights」を開始します。
+Another Star合同会社（現 Another Star株式会社）は、AIエージェント間連携プロトコル **A2A（Agent2Agent）** の動向を日本語で定点観測するブログ「A2A Insights」を開始します。
 
 ## なぜ始めるのか
 
@@ -26,6 +26,6 @@ A2Aは2025年4月にGoogleが発表し、現在は[Linux Foundation](https://www
 
 ## 私たちについて
 
-Another Star合同会社は、AIエージェント間の安全な連携を支える信頼基盤を開発するテクノロジー企業です。A2Aプロトコルのセキュリティ領域に取り組む立場から、実務に役立つ視点で動向をお伝えします。
+Another Star株式会社は、AIエージェント間の安全な連携を支える信頼基盤を開発するテクノロジー企業です。A2Aプロトコルのセキュリティ領域に取り組む立場から、実務に役立つ視点で動向をお伝えします。
 
 更新は[RSS](/blog/rss.xml)でフォローできます。
