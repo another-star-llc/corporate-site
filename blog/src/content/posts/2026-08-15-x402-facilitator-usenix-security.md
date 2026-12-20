@@ -175,7 +175,7 @@ heroAlt: "2体のAIエージェントをつなぐ橋が中央で崩落し、チ�
 </div>
 <p style="margin-top:1.8rem;font-size:1.02rem;color:#e5e7eb">論文の著者らは影響を受ける各社へ責任ある開示を行い、Coinbaseを含む複数社が問題を認め、緩和策を導入したと報告しています。個別の修正が進んでいること自体は前向きな材料です。一方で、外部の相手が規則を守っているかを継続的に確認する仕組みは、まだ存在しません。</p>
 <p style="font-size:1.02rem;color:#e5e7eb">最後に一つ。<b>いま自社が外部サービスやAIエージェントに任せている仕事を1つ挙げて、「完了を何で確認しているか」と「失敗したとき何を戻せるか」に答えられるか、確かめてみてください。</b> 答えられない仕事が1つでもあれば、それは今回の論文が示したのと同じ「返事」と「実際の成立」のズレを抱えている可能性があります。決済を使っているかどうかは関係ありません。</p>
-<div class="note"><b>開示：</b>Another Star合同会社は、エージェント間の信頼情報を扱うエージェントストアと仲介エージェントを開発しており、x402を含む決済連携は現在検討・検証中の事項です。当社は決済機能を提供していません。本記事は論文の内容を要約・整理したものであり、特定のファシリテーターやサービスの利用可否を判断するものではありません。</div>
+<div class="note"><b>開示：</b>Another Star株式会社は、エージェント間の信頼情報を扱うエージェントストアと仲介エージェントを開発しており、x402を含む決済連携は現在検討・検証中の事項です。当社は決済機能を提供していません。本記事は論文の内容を要約・整理したものであり、特定のファシリテーターやサービスの利用可否を判断するものではありません。</div>
 <p class="src">一次資料：Qinying Wang, Yong Yang, Yuan Chen, Shouling Ji, Mathias Payer, "When HTTP 402 Meets the Blockchain: Risks on Emerging x402 Payments," <a href="https://www.usenix.org/conference/usenixsecurity26/technical-sessions">USENIX Security 2026</a>（arXiv: <a href="https://arxiv.org/abs/2607.19545">2607.19545</a>, v1: 2026-07-21）。本文中の数値は、断りのない限りすべて同論文の記載によります。オンチェーン実測期間は2025-10-01〜2025-12-26。売り手側の数値は当社の<a href="/blog/2026-08-09-a2a-agents-liveness-x402/">2026-08-09実測記事</a>によります（同記事の見出しにある「31件」はx402に言及するエージェントの数で、本記事の「31件」＝脆弱性とは無関係です）。仕様参照：<a href="https://docs.x402.org/core-concepts/client-server">x402 Client / Server</a>、<a href="https://a2a-protocol.org/latest/specification/">A2A Protocol Specification</a>。</p>
 </div>
 
