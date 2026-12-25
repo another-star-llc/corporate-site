@@ -208,6 +208,7 @@ export function PeopleContent() {
             <ExperienceTable
               labelWidth="w-20"
               items={[
+                { label: 'R&D', body: 'Copilot Studio 上で、仲介エージェントからカタログ上のエージェントとの対話、検知・防御までを検証' },
                 { label: 'マッチング', body: 'ナレッジグラフで曖昧な条件から商品を選ぶ見積エージェント（受注につなげたPoC）' },
                 { label: '商用化', body: '模倣品検知AIの商用化、配置最適化アプリの要件定義から保守運用まで' },
                 { label: 'データ基盤', body: 'Snowflakeでの業務データ整備と、自然言語で分析できる環境' },
